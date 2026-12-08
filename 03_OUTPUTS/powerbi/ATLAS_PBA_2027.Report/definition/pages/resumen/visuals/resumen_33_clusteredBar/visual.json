@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "resumen_33_clusteredBar",
   "position": {
     "x": 1172,
     "y": 252,
     "z": 3300,
-    "width": 418,
     "height": 300,
+    "width": 418,
     "tabOrder": 3300
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_municipio.seccion",
-              "nativeQueryRef": "seccion"
+              "nativeQueryRef": "seccion",
+              "active": true
             }
           ]
         },
@@ -66,8 +67,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

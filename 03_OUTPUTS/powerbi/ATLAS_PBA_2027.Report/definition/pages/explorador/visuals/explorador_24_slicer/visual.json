@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "explorador_24_slicer",
   "position": {
     "x": 1252,
     "y": 88,
     "z": 2400,
-    "width": 338,
     "height": 58,
+    "width": 338,
     "tabOrder": 2400
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "circuitos.ganador_2025",
-              "nativeQueryRef": "ganador_2025"
+              "nativeQueryRef": "ganador_2025",
+              "active": true
             }
           ]
         }

@@ -1,13 +1,14 @@
 table sim_division
+	lineageTag: db7bd583-b7f9-4ea8-ac3a-806924188084
 
 	column 'LLA + PRO que se va a otra lista (%)'
 		dataType: double
 		formatString: 0
+		lineageTag: 755d7144-e430-47a6-b37c-feae57e0898b
 		summarizeBy: none
 		sourceColumn: [Value]
 
 	partition sim_division = calculated
 		mode: import
-		source =
-				GENERATESERIES(0, 50, 5)
+		source = GENERATESERIES(0, 50, 5)
 

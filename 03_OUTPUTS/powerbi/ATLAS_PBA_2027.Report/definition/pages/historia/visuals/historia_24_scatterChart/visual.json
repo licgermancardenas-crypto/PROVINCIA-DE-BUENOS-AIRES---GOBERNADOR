@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "historia_24_scatterChart",
   "position": {
     "x": 222,
     "y": 156,
     "z": 2400,
-    "width": 820,
     "height": 734,
+    "width": 820,
     "tabOrder": 2400
   },
   "visual": {
@@ -27,7 +27,26 @@
                 }
               },
               "queryRef": "dim_municipio.municipio",
-              "nativeQueryRef": "municipio"
+              "nativeQueryRef": "municipio",
+              "active": true
+            }
+          ]
+        },
+        "Play": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_eleccion"
+                    }
+                  },
+                  "Property": "etiqueta"
+                }
+              },
+              "queryRef": "dim_eleccion.etiqueta",
+              "nativeQueryRef": "etiqueta"
             }
           ]
         },
@@ -46,44 +65,6 @@
               },
               "queryRef": "dim_municipio.zona",
               "nativeQueryRef": "zona"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Participación"
-                }
-              },
-              "queryRef": "Medidas.Participación",
-              "nativeQueryRef": "Participación",
-              "displayName": "Participación"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "% Peronismo"
-                }
-              },
-              "queryRef": "Medidas.% Peronismo",
-              "nativeQueryRef": "% peronismo",
-              "displayName": "% peronismo"
             }
           ]
         },
@@ -106,21 +87,42 @@
             }
           ]
         },
-        "Play": {
+        "X": {
           "projections": [
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_eleccion"
+                      "Entity": "Medidas"
                     }
                   },
-                  "Property": "etiqueta"
+                  "Property": "Participación"
                 }
               },
-              "queryRef": "dim_eleccion.etiqueta",
-              "nativeQueryRef": "etiqueta"
+              "queryRef": "Medidas.Participación",
+              "nativeQueryRef": "Participación",
+              "active": true,
+              "displayName": "Participación"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "% Peronismo"
+                }
+              },
+              "queryRef": "Medidas.% Peronismo",
+              "nativeQueryRef": "% peronismo",
+              "displayName": "% peronismo"
             }
           ]
         }

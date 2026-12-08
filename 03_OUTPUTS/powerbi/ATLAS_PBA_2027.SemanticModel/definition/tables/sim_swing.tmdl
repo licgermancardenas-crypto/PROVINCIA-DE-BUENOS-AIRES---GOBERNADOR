@@ -1,13 +1,14 @@
 table sim_swing
+	lineageTag: 8f37964c-094c-4c9f-8d7d-19b68a65cbb3
 
 	column 'Corrimiento uniforme (pts)'
 		dataType: double
 		formatString: +0;-0;0
+		lineageTag: 73cddfef-7dde-4859-8317-cc5cfd676876
 		summarizeBy: none
 		sourceColumn: [Value]
 
 	partition sim_swing = calculated
 		mode: import
-		source =
-				GENERATESERIES(-10, 10, 1)
+		source = GENERATESERIES(-10, 10, 1)
 

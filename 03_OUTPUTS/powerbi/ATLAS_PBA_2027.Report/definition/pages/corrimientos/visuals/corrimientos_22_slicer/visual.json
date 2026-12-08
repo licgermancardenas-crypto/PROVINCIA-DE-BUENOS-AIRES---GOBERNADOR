@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "corrimientos_22_slicer",
   "position": {
     "x": 632,
     "y": 88,
     "z": 2200,
-    "width": 400,
     "height": 58,
+    "width": 400,
     "tabOrder": 2200
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "eleccion_base.Elección base",
-              "nativeQueryRef": "Elección base"
+              "nativeQueryRef": "Elección base",
+              "active": true
             }
           ]
         }

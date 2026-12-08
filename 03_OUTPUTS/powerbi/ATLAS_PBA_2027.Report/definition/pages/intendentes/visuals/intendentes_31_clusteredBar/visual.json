@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "intendentes_31_clusteredBar",
   "position": {
     "x": 1092,
     "y": 252,
     "z": 3100,
-    "width": 498,
     "height": 230,
+    "width": 498,
     "tabOrder": 3100
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_municipio.fuerza_intendente",
-              "nativeQueryRef": "fuerza_intendente"
+              "nativeQueryRef": "fuerza_intendente",
+              "active": true
             }
           ]
         },
@@ -66,8 +67,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

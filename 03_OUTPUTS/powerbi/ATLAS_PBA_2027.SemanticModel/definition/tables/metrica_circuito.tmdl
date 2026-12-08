@@ -1,13 +1,16 @@
 table metrica_circuito
+	lineageTag: aabf4775-b78d-4441-abf6-2b7627244c96
 
 	column id
 		dataType: int64
+		isHidden
+		lineageTag: 5f224a66-8499-48f3-a2e4-54e5a6a8915a
 		summarizeBy: none
 		sourceColumn: [id]
-		isHidden
 
 	column metrica
 		dataType: string
+		lineageTag: b8f44416-8ebc-4007-ac08-07938f858aef
 		summarizeBy: none
 		sourceColumn: [metrica]
 		sortByColumn: id

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "historia_21_slicer",
   "position": {
     "x": 222,
     "y": 88,
     "z": 2100,
-    "width": 450,
     "height": 58,
+    "width": 450,
     "tabOrder": 2100
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_eleccion.grupo",
-              "nativeQueryRef": "grupo"
+              "nativeQueryRef": "grupo",
+              "active": true
             }
           ]
         }

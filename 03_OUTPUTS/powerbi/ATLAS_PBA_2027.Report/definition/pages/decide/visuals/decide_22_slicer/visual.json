@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "decide_22_slicer",
   "position": {
     "x": 752,
     "y": 88,
     "z": 2200,
-    "width": 420,
     "height": 58,
+    "width": 420,
     "tabOrder": 2200
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_municipio.seccion",
-              "nativeQueryRef": "seccion"
+              "nativeQueryRef": "seccion",
+              "active": true
             }
           ]
         }

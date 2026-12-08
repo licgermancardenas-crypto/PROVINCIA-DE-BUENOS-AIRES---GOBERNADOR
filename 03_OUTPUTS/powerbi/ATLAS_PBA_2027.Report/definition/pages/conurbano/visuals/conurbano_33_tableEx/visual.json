@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "conurbano_33_tableEx",
   "position": {
     "x": 1202,
     "y": 252,
     "z": 3300,
-    "width": 388,
     "height": 638,
+    "width": 388,
     "tabOrder": 3300
   },
   "visual": {
@@ -108,8 +108,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

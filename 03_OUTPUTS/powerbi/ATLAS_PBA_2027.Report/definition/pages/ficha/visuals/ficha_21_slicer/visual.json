@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "ficha_21_slicer",
   "position": {
     "x": 1180,
     "y": 60,
     "z": 2100,
-    "width": 410,
     "height": 58,
+    "width": 410,
     "tabOrder": 2100
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_eleccion.rotulo",
-              "nativeQueryRef": "rotulo"
+              "nativeQueryRef": "rotulo",
+              "active": true
             }
           ]
         }

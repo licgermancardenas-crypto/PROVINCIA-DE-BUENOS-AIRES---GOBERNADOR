@@ -29,3 +29,4 @@ relationship rel_06
 relationship rel_07
 	fromColumn: dim_municipio.seccion
 	toColumn: secciones.seccion
+

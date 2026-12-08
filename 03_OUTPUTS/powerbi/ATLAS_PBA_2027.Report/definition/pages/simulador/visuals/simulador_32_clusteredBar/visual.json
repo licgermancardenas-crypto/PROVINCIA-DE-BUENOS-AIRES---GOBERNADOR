@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "simulador_32_clusteredBar",
   "position": {
     "x": 222,
     "y": 412,
     "z": 3200,
-    "width": 680,
     "height": 478,
+    "width": 680,
     "tabOrder": 3200
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_municipio.seccion",
-              "nativeQueryRef": "seccion"
+              "nativeQueryRef": "seccion",
+              "active": true
             }
           ]
         },
@@ -66,8 +67,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

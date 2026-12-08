@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "simulador_33_tableEx",
   "position": {
     "x": 912,
     "y": 412,
     "z": 3300,
-    "width": 678,
     "height": 478,
+    "width": 678,
     "tabOrder": 3300
   },
   "visual": {
@@ -108,8 +108,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

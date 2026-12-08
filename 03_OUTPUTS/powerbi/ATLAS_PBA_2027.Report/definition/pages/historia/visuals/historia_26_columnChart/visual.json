@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "historia_26_columnChart",
   "position": {
     "x": 1052,
     "y": 526,
     "z": 2600,
-    "width": 538,
     "height": 364,
+    "width": 538,
     "tabOrder": 2600
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_eleccion.etiqueta",
-              "nativeQueryRef": "etiqueta"
+              "nativeQueryRef": "etiqueta",
+              "active": true
             }
           ]
         },
@@ -84,8 +85,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

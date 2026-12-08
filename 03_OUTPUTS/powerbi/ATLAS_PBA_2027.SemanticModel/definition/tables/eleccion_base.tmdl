@@ -1,25 +1,28 @@
 table eleccion_base
+	lineageTag: c78bb197-628d-41bc-8eb6-6da202da4229
 
 	column eleccion
 		dataType: string
+		isHidden
+		lineageTag: 3a6ff9d8-4e2e-49e0-b510-171f7898c30d
 		summarizeBy: none
 		sourceColumn: [eleccion]
-		isHidden
 
 	column 'Elección base'
 		dataType: string
+		lineageTag: 8dccf9c9-df03-4c4d-8728-9e4222ae9f8f
 		summarizeBy: none
 		sourceColumn: [Elección base]
 		sortByColumn: orden
 
 	column orden
 		dataType: int64
+		isHidden
+		lineageTag: 4fefc8c0-a902-49c5-a5cc-7a5c367d8328
 		summarizeBy: none
 		sourceColumn: [orden]
-		isHidden
 
 	partition eleccion_base = calculated
 		mode: import
-		source =
-				SELECTCOLUMNS(dim_eleccion, "eleccion", dim_eleccion[eleccion], "Elección base", dim_eleccion[rotulo], "orden", dim_eleccion[orden])
+		source = SELECTCOLUMNS(dim_eleccion, "eleccion", dim_eleccion[eleccion], "Elección base", dim_eleccion[rotulo], "orden", dim_eleccion[orden])
 

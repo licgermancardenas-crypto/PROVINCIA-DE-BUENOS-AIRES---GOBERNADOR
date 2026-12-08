@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "resumen_34_clusteredBar",
   "position": {
     "x": 752,
     "y": 562,
     "z": 3400,
-    "width": 838,
     "height": 328,
+    "width": 838,
     "tabOrder": 3400
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "escenarios_2027.escenario",
-              "nativeQueryRef": "escenario"
+              "nativeQueryRef": "escenario",
+              "active": true
             }
           ]
         },
@@ -66,8 +67,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

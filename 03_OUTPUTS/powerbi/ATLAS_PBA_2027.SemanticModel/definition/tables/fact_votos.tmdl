@@ -1,31 +1,37 @@
 table fact_votos
+	lineageTag: 7f87a3bc-ed31-4ea7-8203-26342fa6c6ed
 
 	column eleccion
 		dataType: string
+		isHidden
+		lineageTag: 6d40a67c-d27f-42c3-bd97-a86e1472abd3
 		summarizeBy: none
 		sourceColumn: eleccion
-		isHidden
 
 	column cod_indec
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: bf19704c-7019-42de-b087-8e9273486555
 		summarizeBy: none
 		sourceColumn: cod_indec
-		isHidden
 
 	column espacio
 		dataType: string
+		isHidden
+		lineageTag: aa4f5097-2dcd-4969-9f1c-577200a2922c
 		summarizeBy: none
 		sourceColumn: espacio
-		isHidden
 
 	column pct
 		dataType: double
+		lineageTag: 3e9c26ad-093c-4ea7-904f-512fa7f5b6f8
 		summarizeBy: none
 		sourceColumn: pct
 
 	column votos
 		dataType: double
+		lineageTag: 9f7dc2d0-8389-4d2a-a64c-6c59dd1765f6
 		summarizeBy: sum
 		sourceColumn: votos
 

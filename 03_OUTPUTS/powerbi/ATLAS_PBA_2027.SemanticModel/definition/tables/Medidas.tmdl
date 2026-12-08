@@ -1,42 +1,44 @@
 table Medidas
+	lineageTag: 4b02bab8-6036-4765-b358-2feeadb47cf0
 
-	measure 'Elección activa' =
-			SELECTEDVALUE ( dim_eleccion[eleccion], "D2025" )
+	measure 'Elección activa' = SELECTEDVALUE ( dim_eleccion[eleccion], "D2025" )
 		displayFolder: 01 · Votos
+		lineageTag: 47aa393c-773a-4f6a-99b1-a3d70f58e357
 
-	measure 'Elección seleccionada' =
-			SELECTEDVALUE ( dim_eleccion[rotulo], "Diputados nacionales 2025" )
+	measure 'Elección seleccionada' = SELECTEDVALUE ( dim_eleccion[rotulo], "Diputados nacionales 2025" )
 		displayFolder: 01 · Votos
+		lineageTag: a4faa812-2be4-444b-bf52-dc427badb53a
 
-	measure Votos =
-			IF ( HASONEVALUE ( dim_eleccion[eleccion] ), SUM ( fact_votos[votos] ), CALCULATE ( SUM ( fact_votos[votos] ), dim_eleccion[eleccion] = "D2025" ) )
+	measure Votos = IF ( HASONEVALUE ( dim_eleccion[eleccion] ), SUM ( fact_votos[votos] ), CALCULATE ( SUM ( fact_votos[votos] ), dim_eleccion[eleccion] = "D2025" ) )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: 375091e1-5440-4a6d-97c4-957896787c44
 
-	measure '% Voto' =
-			DIVIDE ( [Votos], CALCULATE ( [Votos], REMOVEFILTERS ( dim_espacio ) ) )
+	measure '% Voto' = DIVIDE ( [Votos], CALCULATE ( [Votos], REMOVEFILTERS ( dim_espacio ) ) )
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: 094f124f-55db-41fc-a1ee-9d95a1f3d393
 
-	measure '% Peronismo' =
-			CALCULATE ( [% Voto], dim_espacio[espacio] = "PERONISMO" )
+	measure '% Peronismo' = CALCULATE ( [% Voto], dim_espacio[espacio] = "PERONISMO" )
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: aa3572c8-ac3f-4875-9e14-ef797c62978b
 
-	measure '% Derecha' =
-			CALCULATE ( [% Voto], dim_espacio[espacio] IN { "LLA", "LLA_PRO", "PRO_JXC" } )
+	measure '% Derecha' = CALCULATE ( [% Voto], dim_espacio[espacio] IN { "LLA", "LLA_PRO", "PRO_JXC" } )
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: 39615873-6150-4941-9d1e-8c5d1b407deb
 
 	measure Ganador =
 			VAR t = ADDCOLUMNS ( VALUES ( dim_espacio[espacio_nombre] ), "@v", [Votos] )
 			RETURN MAXX ( TOPN ( 1, t, [@v], DESC ), dim_espacio[espacio_nombre] )
 		displayFolder: 01 · Votos
+		lineageTag: c2974417-e6b1-4704-a646-4eaa36212166
 
-	measure '% Ganador' =
-			MAXX ( VALUES ( dim_espacio[espacio] ), [% Voto] )
+	measure '% Ganador' = MAXX ( VALUES ( dim_espacio[espacio] ), [% Voto] )
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: 51e90aa1-d998-4f97-a447-2e4c32f340ca
 
 	measure 'Margen (pts)' =
 			VAR t = ADDCOLUMNS ( VALUES ( dim_espacio[espacio] ), "@p", [% Voto] )
@@ -45,218 +47,221 @@ table Medidas
 			RETURN ( p1 - p2 ) * 100
 		formatString: 0.0
 		displayFolder: 01 · Votos
+		lineageTag: 3679b760-93e6-4d12-812b-c8eeab76defc
 
-	measure Electores =
-			IF ( HASONEVALUE ( dim_eleccion[eleccion] ), SUM ( fact_participacion[electores] ), CALCULATE ( SUM ( fact_participacion[electores] ), dim_eleccion[eleccion] = "D2025" ) )
+	measure Electores = IF ( HASONEVALUE ( dim_eleccion[eleccion] ), SUM ( fact_participacion[electores] ), CALCULATE ( SUM ( fact_participacion[electores] ), dim_eleccion[eleccion] = "D2025" ) )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: 7b9a1438-0487-4b16-a5a1-ddefff52140f
 
 	measure Votantes =
 			VAR v = SUMX ( fact_participacion, fact_participacion[electores] * fact_participacion[participacion] / 100 )
 			RETURN IF ( HASONEVALUE ( dim_eleccion[eleccion] ), v, CALCULATE ( SUMX ( fact_participacion, fact_participacion[electores] * fact_participacion[participacion] / 100 ), dim_eleccion[eleccion] = "D2025" ) )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: 9615572c-606a-42e7-936d-079e02d607af
 
-	measure 'Participación' =
-			DIVIDE ( [Votantes], [Electores] )
+	measure Participación = DIVIDE ( [Votantes], [Electores] )
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: 2f2cd579-991a-4980-ac02-89feda1b7a64
 
-	measure Municipios =
-			DISTINCTCOUNT ( dim_municipio[cod_indec] )
+	measure Municipios = DISTINCTCOUNT ( dim_municipio[cod_indec] )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: 31d4f952-6196-4eb4-953c-550130da083b
 
-	measure 'Población' =
-			SUM ( dim_municipio[pob] )
+	measure Población = SUM ( dim_municipio[pob] )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: 1bf4debb-6905-4b37-9b01-e41274635518
 
-	measure '% de la Provincia' =
-			DIVIDE ( [Población], CALCULATE ( [Población], REMOVEFILTERS ( dim_municipio ) ) )
+	measure '% de la Provincia' = DIVIDE ( [Población], CALCULATE ( [Población], REMOVEFILTERS ( dim_municipio ) ) )
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: d7889d6c-f56e-4a90-9b60-1af20c029eb7
 
-	measure 'Hogares con NBI %' =
-			DIVIDE ( SUMX ( dim_municipio, dim_municipio[hogares] * dim_municipio[nbi] / 100 ), SUM ( dim_municipio[hogares] ) )
+	measure 'Hogares con NBI %' = DIVIDE ( SUMX ( dim_municipio, dim_municipio[hogares] * dim_municipio[nbi] / 100 ), SUM ( dim_municipio[hogares] ) )
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: c3ff6e2e-7d42-4738-9337-f150808e7c4a
 
-	measure 'Hogares en barrios populares %' =
-			DIVIDE ( SUMX ( dim_municipio, dim_municipio[hogares] * dim_municipio[pct_barrio_popular] / 100 ), SUM ( dim_municipio[hogares] ) )
+	measure 'Hogares en barrios populares %' = DIVIDE ( SUMX ( dim_municipio, dim_municipio[hogares] * dim_municipio[pct_barrio_popular] / 100 ), SUM ( dim_municipio[hogares] ) )
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: 6962b531-0548-480e-9c22-3aa589d13d0a
 
-	measure 'Universitarios %' =
-			DIVIDE ( SUMX ( dim_municipio, dim_municipio[pob] * dim_municipio[pct_univ] / 100 ), [Población] )
+	measure 'Universitarios %' = DIVIDE ( SUMX ( dim_municipio, dim_municipio[pob] * dim_municipio[pct_univ] / 100 ), [Población] )
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: 682e3d41-5c70-44c7-9899-ac23ec607f6e
 
-	measure Escuelas =
-			SUM ( dim_municipio[escuelas] )
+	measure Escuelas = SUM ( dim_municipio[escuelas] )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: d315e6e1-b5d4-4be2-8e03-1da9d817f1ba
 
-	measure 'Transferencias por habitante' =
-			DIVIDE ( SUMX ( dim_municipio, dim_municipio[transferencias_hab] * dim_municipio[pob] ), [Población] )
+	measure 'Transferencias por habitante' = DIVIDE ( SUMX ( dim_municipio, dim_municipio[transferencias_hab] * dim_municipio[pob] ), [Población] )
 		formatString: $ #,0
 		displayFolder: 01 · Votos
+		lineageTag: b0f13632-9e76-4d62-b725-469279a13eb7
 
-	measure Intendente =
-			SELECTEDVALUE ( dim_municipio[intendente], "Elegí un municipio" )
+	measure Intendente = SELECTEDVALUE ( dim_municipio[intendente], "Elegí un municipio" )
 		displayFolder: 04 · Textos y colores
+		lineageTag: 5990584e-e142-4e92-b79c-b0b7693e0fd8
 
-	measure Municipio =
-			SELECTEDVALUE ( dim_municipio[municipio], "Provincia de Buenos Aires" )
+	measure Municipio = SELECTEDVALUE ( dim_municipio[municipio], "Provincia de Buenos Aires" )
 		displayFolder: 04 · Textos y colores
+		lineageTag: 60c2d0cf-50e3-4c45-bee0-997118ed31ab
 
-	measure 'Foto intendente' =
-			SELECTEDVALUE ( dim_municipio[foto_url] )
+	measure 'Foto intendente' = SELECTEDVALUE ( dim_municipio[foto_url] )
 		displayFolder: 04 · Textos y colores
+		lineageTag: 0da7d7bc-c027-482e-aec1-4ea3ad4bbe90
 		dataCategory: ImageUrl
 
-	measure 'Título elección' =
-			"Resultado · " & [Elección seleccionada]
+	measure 'Título elección' = "Resultado · " & [Elección seleccionada]
 		displayFolder: 01 · Votos
+		lineageTag: 5aac6187-8c0d-42f6-b97d-d1fff126dfc7
 
-	measure 'P(peronismo) 2027' =
-			AVERAGE ( fact_motor_2027[p_gana_peronismo] )
+	measure 'P(peronismo) 2027' = AVERAGE ( fact_motor_2027[p_gana_peronismo] )
 		formatString: 0%
 		displayFolder: 01 · Votos
+		lineageTag: 47971d7f-6e6a-421e-b314-4e3b3ea636ea
 
-	measure 'Municipios peronistas esperados' =
-			SUM ( fact_motor_2027[p_gana_peronismo] )
+	measure 'Municipios peronistas esperados' = SUM ( fact_motor_2027[p_gana_peronismo] )
 		formatString: #,0.0
 		displayFolder: 01 · Votos
+		lineageTag: ce95d343-fb71-47e7-9a1d-ee25c2a7b518
 
-	measure 'Municipios en disputa' =
-			COUNTROWS ( FILTER ( fact_motor_2027, fact_motor_2027[p_gana_peronismo] >= 0.2 && fact_motor_2027[p_gana_peronismo] <= 0.8 ) )
+	measure 'Municipios en disputa' = COUNTROWS ( FILTER ( fact_motor_2027, fact_motor_2027[p_gana_peronismo] >= 0.2 && fact_motor_2027[p_gana_peronismo] <= 0.8 ) )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: d0cb77e4-7b23-4ec4-83ce-0bbdff74e90f
 
-	measure 'Municipios ganados' =
-			DISTINCTCOUNT ( fact_participacion[cod_indec] )
+	measure 'Municipios ganados' = DISTINCTCOUNT ( fact_participacion[cod_indec] )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: 9be617cc-1f8b-4afe-b7f0-cba79f01b818
 
-	measure 'Título mapa ganador' =
-			"Quién ganó cada municipio · " & [Elección seleccionada]
+	measure 'Título mapa ganador' = "Quién ganó cada municipio · " & [Elección seleccionada]
 		displayFolder: 01 · Votos
+		lineageTag: daa0d6bb-6e5b-47ab-bba0-d97b75cfdd8b
 
-	measure 'Título mapa peronismo' =
-			"% del peronismo por municipio · " & [Elección seleccionada]
+	measure 'Título mapa peronismo' = "% del peronismo por municipio · " & [Elección seleccionada]
 		displayFolder: 01 · Votos
+		lineageTag: 017d2ebb-0504-4f4a-8c11-871207db37f2
 
-	measure 'Título mapa participación' =
-			"Participación por municipio · " & [Elección seleccionada]
+	measure 'Título mapa participación' = "Participación por municipio · " & [Elección seleccionada]
 		displayFolder: 01 · Votos
+		lineageTag: 1b639e79-3ac6-4a3c-a17a-ca2b95381cda
 
-	measure 'Título ficha voto' =
-			[Municipio] & IF ( HASONEVALUE ( dim_municipio[cod_indec] ), " · " & SELECTEDVALUE ( dim_municipio[seccion] ) & " sección electoral · intendente: " & SELECTEDVALUE ( dim_municipio[intendente] ), " · elegí un municipio" )
+	measure 'Título ficha voto' = [Municipio] & IF ( HASONEVALUE ( dim_municipio[cod_indec] ), " · " & SELECTEDVALUE ( dim_municipio[seccion] ) & " sección electoral · intendente: " & SELECTEDVALUE ( dim_municipio[intendente] ), " · elegí un municipio" )
 		displayFolder: 01 · Votos
+		lineageTag: 32f5b03a-a908-4dbd-ab48-2a9945fadeea
 
-	measure 'Título mapa 2027' =
-			"Motor 2027: probabilidad de que gane el peronismo · " & SELECTEDVALUE ( fact_motor_2027[escenario], "elegí un escenario" )
+	measure 'Título mapa 2027' = "Motor 2027: probabilidad de que gane el peronismo · " & SELECTEDVALUE ( fact_motor_2027[escenario], "elegí un escenario" )
 		displayFolder: 01 · Votos
+		lineageTag: aeda7b90-7d1d-4d83-9dab-8c6a9d46d399
 
-	measure 'Votos peronismo' =
-			CALCULATE ( [Votos], dim_espacio[espacio] = "PERONISMO" )
+	measure 'Votos peronismo' = CALCULATE ( [Votos], dim_espacio[espacio] = "PERONISMO" )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: 4bed201c-dce0-47d6-9476-f11c96f376f0
 
-	measure 'Votos derecha' =
-			CALCULATE ( [Votos], dim_espacio[espacio] IN { "LLA", "LLA_PRO", "PRO_JXC" } )
+	measure 'Votos derecha' = CALCULATE ( [Votos], dim_espacio[espacio] IN { "LLA", "LLA_PRO", "PRO_JXC" } )
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: 6daa6f9c-5870-4da5-8bfd-92bdc459c559
 
-	measure 'Diferencia de votos' =
-			[Votos peronismo] - [Votos derecha]
+	measure 'Diferencia de votos' = [Votos peronismo] - [Votos derecha]
 		formatString: +#,0;-#,0;0
 		displayFolder: 01 · Votos
+		lineageTag: 1e63e104-f233-4dba-8f04-5ba7e169c684
 
-	measure 'NBI municipio' =
-			AVERAGE ( dim_municipio[nbi] )
+	measure 'NBI municipio' = AVERAGE ( dim_municipio[nbi] )
 		formatString: 0.0
 		displayFolder: 01 · Votos
+		lineageTag: ad3526cc-7f05-4076-b0e1-0c2c0e8000b4
 
-	measure 'Color espacio' =
-			SELECTEDVALUE(dim_espacio[color], "#9A93AD")
+	measure 'Color espacio' = SELECTEDVALUE(dim_espacio[color], "#9A93AD")
 		displayFolder: 04 · Textos y colores
+		lineageTag: d31b97f8-4c84-4ea9-ad07-4d22b77adbaf
 
-	measure 'Color ganador' =
-			LOOKUPVALUE(dim_espacio[color], dim_espacio[espacio_nombre], [Ganador], "#9A93AD")
+	measure 'Color ganador' = LOOKUPVALUE(dim_espacio[color], dim_espacio[espacio_nombre], [Ganador], "#9A93AD")
 		displayFolder: 04 · Textos y colores
+		lineageTag: f8fee726-0dfb-42eb-9138-8315d1804fd6
 
-	measure 'Margen P-D (pts)' =
-			([% Peronismo] - [% Derecha]) * 100
+	measure 'Margen P-D (pts)' = ([% Peronismo] - [% Derecha]) * 100
 		formatString: +0.0;-0.0;0
 		displayFolder: 01 · Votos
+		lineageTag: 2e96a3ba-fa14-4a4f-a0fa-647ff5836bf6
 
-	measure 'Cambio peronismo vs 2023 (pts)' =
-			([% Peronismo] - CALCULATE([% Peronismo], REMOVEFILTERS(dim_eleccion), dim_eleccion[eleccion] = "G2023")) * 100
+	measure 'Cambio peronismo vs 2023 (pts)' = ([% Peronismo] - CALCULATE([% Peronismo], REMOVEFILTERS(dim_eleccion), dim_eleccion[eleccion] = "G2023")) * 100
 		formatString: +0.0;-0.0;0
 		displayFolder: 01 · Votos
+		lineageTag: ff97d74a-de7b-4e05-9138-620f622e28bb
 
-	measure 'P(peronismo) 2027 base' =
-			IF(ISFILTERED(fact_motor_2027[escenario]), AVERAGE(fact_motor_2027[p_gana_peronismo]), CALCULATE(AVERAGE(fact_motor_2027[p_gana_peronismo]), fact_motor_2027[escenario_clave] = "A"))
+	measure 'P(peronismo) 2027 base' = IF(ISFILTERED(fact_motor_2027[escenario]), AVERAGE(fact_motor_2027[p_gana_peronismo]), CALCULATE(AVERAGE(fact_motor_2027[p_gana_peronismo]), fact_motor_2027[escenario_clave] = "A"))
 		formatString: 0%
 		displayFolder: 03 · Pronóstico 2027
+		lineageTag: 56d043dd-cbda-4843-b4f2-8550ec791d94
 
-	measure 'Electores provincia' =
-			CALCULATE([Electores], REMOVEFILTERS(dim_municipio))
+	measure 'Electores provincia' = CALCULATE([Electores], REMOVEFILTERS(dim_municipio))
 		formatString: #,0
 		displayFolder: 01 · Votos
+		lineageTag: 4c5423f5-5b4a-42e5-945e-7dad34bfbcfb
 
-	measure '% del padrón provincial' =
-			DIVIDE([Electores], [Electores provincia])
+	measure '% del padrón provincial' = DIVIDE([Electores], [Electores provincia])
 		formatString: 0.0%
 		displayFolder: 01 · Votos
+		lineageTag: 078bdd27-04cd-4f1e-a41c-c8979342b7ee
 
-	measure 'Color diferencia' =
-			IF([Diferencia de votos] >= 0, "#2F80ED", "#6A1B9A")
+	measure 'Color diferencia' = IF([Diferencia de votos] >= 0, "#2F80ED", "#6A1B9A")
 		displayFolder: 04 · Textos y colores
+		lineageTag: f60591d8-19ac-425c-9fab-58f59af7078e
 
-	measure 'Margen escenario' =
-			SUM(escenarios_2027[margen])
+	measure 'Margen escenario' = SUM(escenarios_2027[margen])
 		formatString: +0.0;-0.0;0
 		displayFolder: 03 · Pronóstico 2027
+		lineageTag: fd473a33-3dde-4139-bb50-81e364e69b9f
 
-	measure 'Color escenario' =
-			IF([Margen escenario] >= 0, "#2F80ED", "#6A1B9A")
+	measure 'Color escenario' = IF([Margen escenario] >= 0, "#2F80ED", "#6A1B9A")
 		displayFolder: 04 · Textos y colores
+		lineageTag: 830ba0c4-0e14-4fe0-acd4-b46c6f41c0a0
 
-	measure 'Pronóstico P(gana)' =
-			LOOKUPVALUE(escenarios_2027[p_gana_peronismo], escenarios_2027[escenario], "Se repite octubre 2025")
+	measure 'Pronóstico P(gana)' = LOOKUPVALUE(escenarios_2027[p_gana_peronismo], escenarios_2027[escenario], "Se repite octubre 2025")
 		formatString: 0%
 		displayFolder: 03 · Pronóstico 2027
+		lineageTag: 5c424f71-0edd-4293-a359-b6e313d972b7
 
-	measure 'Pronóstico margen' =
-			LOOKUPVALUE(escenarios_2027[margen], escenarios_2027[escenario], "Se repite octubre 2025")
+	measure 'Pronóstico margen' = LOOKUPVALUE(escenarios_2027[margen], escenarios_2027[escenario], "Se repite octubre 2025")
 		formatString: +0.0;-0.0;0
 		displayFolder: 03 · Pronóstico 2027
+		lineageTag: aa6e0a6a-9cfe-40a2-ae5d-ff1944e11bfd
 
-	measure 'Pronóstico rango' =
-			FORMAT(LOOKUPVALUE(escenarios_2027[margen_p10], escenarios_2027[escenario], "Se repite octubre 2025"), "+0.0;-0.0") & " a " & FORMAT(LOOKUPVALUE(escenarios_2027[margen_p90], escenarios_2027[escenario], "Se repite octubre 2025"), "+0.0;-0.0") & " pts"
+	measure 'Pronóstico rango' = FORMAT(LOOKUPVALUE(escenarios_2027[margen_p10], escenarios_2027[escenario], "Se repite octubre 2025"), "+0.0;-0.0") & " a " & FORMAT(LOOKUPVALUE(escenarios_2027[margen_p90], escenarios_2027[escenario], "Se repite octubre 2025"), "+0.0;-0.0") & " pts"
 		displayFolder: 03 · Pronóstico 2027
+		lineageTag: 12a116e8-1e04-456a-ad97-29eff0044082
 
-	measure 'Pronóstico municipios' =
-			LOOKUPVALUE(escenarios_2027[municipios_peronistas], escenarios_2027[escenario], "Se repite octubre 2025")
+	measure 'Pronóstico municipios' = LOOKUPVALUE(escenarios_2027[municipios_peronistas], escenarios_2027[escenario], "Se repite octubre 2025")
 		formatString: 0
 		displayFolder: 03 · Pronóstico 2027
+		lineageTag: bdb97d55-88c0-4161-95f5-698f02e416ca
 
-	measure 'Métrica' =
-			SELECTEDVALUE(metrica_mapa[id], 1)
+	measure Métrica = SELECTEDVALUE(metrica_mapa[id], 1)
 		formatString: 0
 		displayFolder: 02 · Mapa
+		lineageTag: e90f9eba-dfe9-4c76-9e8e-f4066f353619
 
-	measure 'Valor métrica' =
-			VAR idm = [Métrica] RETURN SWITCH(idm, 1, [% Ganador], 2, [% Peronismo], 3, [% Derecha], 4, [Margen P-D (pts)], 5, [Participación], 6, [Cambio peronismo vs 2023 (pts)], 7, [P(peronismo) 2027 base], 8, [Hogares con NBI %], 9, [Hogares en barrios populares %], 10, [Electores], 11, [Uno], 12, [Corrimiento peronismo (pts)], 13, [Uno], BLANK())
+	measure 'Valor métrica' = VAR idm = [Métrica] RETURN SWITCH(idm, 1, [% Ganador], 2, [% Peronismo], 3, [% Derecha], 4, [Margen P-D (pts)], 5, [Participación], 6, [Cambio peronismo vs 2023 (pts)], 7, [P(peronismo) 2027 base], 8, [Hogares con NBI %], 9, [Hogares en barrios populares %], 10, [Electores], 11, [Uno], 12, [Corrimiento peronismo (pts)], 13, [Uno], BLANK())
 		displayFolder: 02 · Mapa
+		lineageTag: f5dcabdf-3db9-4700-95af-64873a09b98f
+
 		formatStringDefinition = VAR idm = [Métrica] RETURN SWITCH(idm, 1, "0%", 2, "0%", 3, "0%", 4, "+0;-0;0", 5, "0%", 6, "+0;-0;0", 7, "0%", 8, "0.0%", 9, "0.0%", 10, "#,0", 11, ";;;", 12, "+0;-0;0", 13, ";;;", BLANK())
 
-	measure 'Valor métrica (texto)' =
-			VAR idm = [Métrica] VAR v = [Valor métrica] RETURN IF(ISBLANK(v), "—", FORMAT(v, SWITCH(idm, 1, "0%", 2, "0%", 3, "0%", 4, "+0;-0;0", 5, "0%", 6, "+0;-0;0", 7, "0%", 8, "0.0%", 9, "0.0%", 10, "#,0", 11, ";;;", 12, "+0;-0;0", 13, ";;;", BLANK())) & IF(idm = 1, " · " & [Ganador], ""))
+	measure 'Valor métrica (texto)' = VAR idm = [Métrica] VAR v = [Valor métrica] RETURN IF(ISBLANK(v), "—", FORMAT(v, SWITCH(idm, 1, "0%", 2, "0%", 3, "0%", 4, "+0;-0;0", 5, "0%", 6, "+0;-0;0", 7, "0%", 8, "0.0%", 9, "0.0%", 10, "#,0", 11, ";;;", 12, "+0;-0;0", 13, ";;;", BLANK())) & IF(idm = 1, " · " & [Ganador], ""))
 		displayFolder: 02 · Mapa
+		lineageTag: 6970f9c2-998e-4b6d-b395-71fb97227626
 
 	measure 'Color métrica' =
 			VAR idm = [Métrica]
@@ -267,24 +272,26 @@ table Medidas
 			VAR v = [Valor métrica]
 			RETURN SWITCH(TRUE(), modo = 2, [Color ganador], modo = 3 && v < 0, neg, base)
 		displayFolder: 04 · Textos y colores
+		lineageTag: d2cd8d58-ac27-44ec-b3f8-217ab120d673
 
 	measure 'Título del mapa' =
 			VAR m = SELECTEDVALUE(metrica_mapa[metrica], "Ganador de la elección")
 			VAR idm = [Métrica]
 			RETURN m & SWITCH(TRUE(), idm <= 6 || idm = 10, "  ·  " & [Elección seleccionada], idm = 7, "  ·  " & SELECTEDVALUE(fact_motor_2027[escenario], "escenario: se repite octubre 2025"), idm = 12, "  ·  " & [Elección seleccionada] & " vs. " & [Elección base elegida], idm = 11 || idm = 13, "  ·  intendentes en ejercicio", "  ·  censo 2022")
 		displayFolder: 02 · Mapa
+		lineageTag: 5d4b9666-3dfa-411a-bea1-54010a3244ae
 
-	measure Corte =
-			"Elección: " & [Elección seleccionada] & "  ·  datos DINE, Junta Electoral PBA, INDEC 2022  ·  motor ATLAS (1.000 simulaciones)"
+	measure Corte = "Elección: " & [Elección seleccionada] & "  ·  datos DINE, Junta Electoral PBA, INDEC 2022  ·  motor ATLAS (1.000 simulaciones)"
 		displayFolder: 04 · Textos y colores
+		lineageTag: 60bc4064-5e97-4f63-8325-d98328b7df1c
 
-	measure 'Título ficha' =
-			IF(HASONEVALUE(dim_municipio[cod_indec]), SELECTEDVALUE(dim_municipio[municipio]), "Elegí un municipio")
+	measure 'Título ficha' = IF(HASONEVALUE(dim_municipio[cod_indec]), SELECTEDVALUE(dim_municipio[municipio]), "Elegí un municipio")
 		displayFolder: 04 · Textos y colores
+		lineageTag: 485c75b0-9d9b-4fba-9501-f642acb51bf1
 
-	measure 'Subtítulo ficha' =
-			IF(HASONEVALUE(dim_municipio[cod_indec]), SELECTEDVALUE(dim_municipio[seccion]) & " sección electoral  ·  " & SELECTEDVALUE(dim_municipio[zona]) & "  ·  intendente: " & SELECTEDVALUE(dim_municipio[intendente]) & " (" & SELECTEDVALUE(dim_municipio[fuerza_intendente]) & ")", "Clic derecho sobre un municipio en cualquier página › Obtener detalles › Ficha del municipio")
+	measure 'Subtítulo ficha' = IF(HASONEVALUE(dim_municipio[cod_indec]), SELECTEDVALUE(dim_municipio[seccion]) & " sección electoral  ·  " & SELECTEDVALUE(dim_municipio[zona]) & "  ·  intendente: " & SELECTEDVALUE(dim_municipio[intendente]) & " (" & SELECTEDVALUE(dim_municipio[fuerza_intendente]) & ")", "Clic derecho sobre un municipio en cualquier página › Obtener detalles › Ficha del municipio")
 		displayFolder: 04 · Textos y colores
+		lineageTag: 4fc44d06-621a-47f9-a0f6-3aa3e761e9fa
 
 	measure 'SVG mapa provincia' =
 			VAR idm = [Métrica]
@@ -331,6 +338,7 @@ table Medidas
 			VAR svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 894'>" & cuerpo & "</svg>"
 			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(svg, "%", "%25"), "#", "%23")
 		displayFolder: 02 · Mapa
+		lineageTag: 7cf98a75-9f4a-4ca8-acc6-89a17039803b
 		dataCategory: ImageUrl
 
 	measure 'SVG mapa conurbano' =
@@ -378,6 +386,7 @@ table Medidas
 			VAR svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 759'>" & cuerpo & "</svg>"
 			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(svg, "%", "%25"), "#", "%23")
 		displayFolder: 02 · Mapa
+		lineageTag: 38d2cb7b-7198-4272-a20e-ffac22537a91
 		dataCategory: ImageUrl
 
 	measure 'SVG mapa completo' =
@@ -465,6 +474,7 @@ table Medidas
 			    & "<text x='640' y='30' font-family='Segoe UI' font-size='18' font-weight='700' fill='#5B3F99'>Conurbano y Gran La Plata</text></svg>"
 			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(svg, "%", "%25"), "#", "%23")
 		displayFolder: 02 · Mapa
+		lineageTag: 1121c15e-51b2-4f52-be9a-da549674d56c
 		dataCategory: ImageUrl
 
 	measure 'SVG barra pronóstico' =
@@ -481,6 +491,7 @@ table Medidas
 			    & "</svg>"
 			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(svg, "%", "%25"), "#", "%23")
 		displayFolder: 03 · Pronóstico 2027
+		lineageTag: 110af15a-3fa3-4743-b3a2-09096cb64ba6
 		dataCategory: ImageUrl
 
 	measure 'SVG barra elección' =
@@ -497,17 +508,18 @@ table Medidas
 			    & "</svg>"
 			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(svg, "%", "%25"), "#", "%23")
 		displayFolder: 01 · Votos
+		lineageTag: eae19763-5828-401a-ad66-f7875d4ce231
 		dataCategory: ImageUrl
 
-	measure Diputados =
-			SUM(secciones[diputados])
+	measure Diputados = SUM(secciones[diputados])
 		formatString: 0
 		displayFolder: 05 · Secciones
+		lineageTag: 6cbc2407-b8a2-4099-af44-6f89b3dbbc4a
 
-	measure Senadores =
-			SUM(secciones[senadores])
+	measure Senadores = SUM(secciones[senadores])
 		formatString: 0
 		displayFolder: 05 · Secciones
+		lineageTag: ba320c44-4f98-49b2-b5c7-0766c9e151c4
 
 	measure 'SVG mapa secciones' =
 			VAR filas = ADDCOLUMNS(ALL(secciones[seccion], secciones[path_p], secciones[cx], secciones[cy], secciones[lx], secciones[ly], secciones[fuera]),
@@ -523,41 +535,42 @@ table Medidas
 			    & "<text x='392' y='718' font-family='Segoe UI' font-size='13' fill='#6B6480'>Color: quién ganó la sección</text></svg>"
 			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(svg, "%", "%25"), "#", "%23")
 		displayFolder: 05 · Secciones
+		lineageTag: 7077f2c3-932f-42e4-90f7-c79116cadb74
 		dataCategory: ImageUrl
 
-	measure 'Circuitos con datos' =
-			COUNTROWS(FILTER(circuitos, NOT ISBLANK(circuitos[per_D2025])))
+	measure 'Circuitos con datos' = COUNTROWS(FILTER(circuitos, NOT ISBLANK(circuitos[per_D2025])))
 		formatString: #,0
 		displayFolder: 06 · Circuitos
+		lineageTag: cdb62b07-7fa5-4866-b04b-e0bb1bd49b7f
 
-	measure 'Votos circuitos' =
-			SUM(circuitos[votos_D2025])
+	measure 'Votos circuitos' = SUM(circuitos[votos_D2025])
 		formatString: #,0
 		displayFolder: 06 · Circuitos
+		lineageTag: df030156-6a0d-4d7f-84e1-1e621cbd9873
 
-	measure '% peronismo circuitos' =
-			DIVIDE(SUMX(circuitos, circuitos[per_D2025] * circuitos[votos_D2025]), SUM(circuitos[votos_D2025])) / 100
+	measure '% peronismo circuitos' = DIVIDE(SUMX(circuitos, circuitos[per_D2025] * circuitos[votos_D2025]), SUM(circuitos[votos_D2025])) / 100
 		formatString: 0.0%
 		displayFolder: 06 · Circuitos
+		lineageTag: 46bfd582-792f-4ed6-8671-f75b56ab3a6a
 
-	measure '% LLA+PRO circuitos' =
-			DIVIDE(SUMX(circuitos, circuitos[der_D2025] * circuitos[votos_D2025]), SUM(circuitos[votos_D2025])) / 100
+	measure '% LLA+PRO circuitos' = DIVIDE(SUMX(circuitos, circuitos[der_D2025] * circuitos[votos_D2025]), SUM(circuitos[votos_D2025])) / 100
 		formatString: 0.0%
 		displayFolder: 06 · Circuitos
+		lineageTag: 574f787e-59fd-4640-a2c2-3b87dce54b92
 
-	measure Lon =
-			AVERAGE(circuitos[lon])
+	measure Lon = AVERAGE(circuitos[lon])
 		formatString: 0.000
 		displayFolder: 06 · Circuitos
+		lineageTag: 09cf70aa-07df-447b-b3d4-a34b58356716
 
-	measure Lat =
-			AVERAGE(circuitos[lat])
+	measure Lat = AVERAGE(circuitos[lat])
 		formatString: 0.000
 		displayFolder: 06 · Circuitos
+		lineageTag: a8d1ee7d-cf57-4f60-a103-e08c1cfd857f
 
-	measure 'Título mapa fino' =
-			SELECTEDVALUE(metrica_circuito[metrica], "Ganador 2025") & "  ·  circuito por circuito (1.146 circuitos electorales)"
+	measure 'Título mapa fino' = SELECTEDVALUE(metrica_circuito[metrica], "Ganador 2025") & "  ·  circuito por circuito (1.146 circuitos electorales)"
 		displayFolder: 06 · Circuitos
+		lineageTag: 0cc56c8e-d13b-44cd-9a3b-77590fe252cf
 
 	measure 'SVG mapa fino' =
 			VAR idc = SELECTEDVALUE(metrica_circuito[id], 1)
@@ -597,184 +610,170 @@ table Medidas
 			    & "<text x='640' y='30' font-family='Segoe UI' font-size='18' font-weight='700' fill='#5B3F99'>Conurbano y Gran La Plata · circuito por circuito</text></svg>"
 			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(svg, "%", "%25"), "#", "%23")
 		displayFolder: 06 · Circuitos
+		lineageTag: b9307aa0-2e38-4d36-a0af-feb6cf7d5165
 		dataCategory: ImageUrl
 
-	measure 'Elección base elegida' =
-			SELECTEDVALUE(eleccion_base[Elección base], "Gobernador 2023")
+	measure 'Elección base elegida' = SELECTEDVALUE(eleccion_base[Elección base], "Gobernador 2023")
 		displayFolder: 07 · Corrimientos
+		lineageTag: 3e4d9123-d7a0-4e7a-8b2f-cd57c356e17c
 
-	measure '% Peronismo base' =
-			VAR e = SELECTEDVALUE(eleccion_base[eleccion], "G2023") RETURN CALCULATE([% Peronismo], REMOVEFILTERS(dim_eleccion), dim_eleccion[eleccion] = e)
+	measure '% Peronismo base' = VAR e = SELECTEDVALUE(eleccion_base[eleccion], "G2023") RETURN CALCULATE([% Peronismo], REMOVEFILTERS(dim_eleccion), dim_eleccion[eleccion] = e)
 		formatString: 0.0%
 		displayFolder: 07 · Corrimientos
+		lineageTag: 710254d1-3c30-41cf-972d-7861ba0d9b67
 
-	measure '% Derecha base' =
-			VAR e = SELECTEDVALUE(eleccion_base[eleccion], "G2023") RETURN CALCULATE([% Derecha], REMOVEFILTERS(dim_eleccion), dim_eleccion[eleccion] = e)
+	measure '% Derecha base' = VAR e = SELECTEDVALUE(eleccion_base[eleccion], "G2023") RETURN CALCULATE([% Derecha], REMOVEFILTERS(dim_eleccion), dim_eleccion[eleccion] = e)
 		formatString: 0.0%
 		displayFolder: 07 · Corrimientos
+		lineageTag: 5d3fdd39-d2bb-4185-8d0e-a9a945b7e1a7
 
-	measure 'Corrimiento peronismo (pts)' =
-			([% Peronismo] - [% Peronismo base]) * 100
+	measure 'Corrimiento peronismo (pts)' = ([% Peronismo] - [% Peronismo base]) * 100
 		formatString: +0.0;-0.0;0
 		displayFolder: 07 · Corrimientos
+		lineageTag: dae5007e-a246-441a-818b-87223409ec81
 
-	measure 'Corrimiento LLA/PRO (pts)' =
-			([% Derecha] - [% Derecha base]) * 100
+	measure 'Corrimiento LLA/PRO (pts)' = ([% Derecha] - [% Derecha base]) * 100
 		formatString: +0.0;-0.0;0
 		displayFolder: 07 · Corrimientos
+		lineageTag: 2d41b59a-2239-4ed6-9180-0b654b08d767
 
-	measure 'Color corrimiento' =
-			IF([Corrimiento peronismo (pts)] >= 0, "#2F80ED", "#C62828")
+	measure 'Color corrimiento' = IF([Corrimiento peronismo (pts)] >= 0, "#2F80ED", "#C62828")
 		displayFolder: 04 · Textos y colores
+		lineageTag: 2ef7a875-c81b-4fc6-8fe1-3a11ad189ac9
 
-	measure 'Municipios donde creció el peronismo' =
-			COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), [Corrimiento peronismo (pts)] > 0))
+	measure 'Municipios donde creció el peronismo' = COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), [Corrimiento peronismo (pts)] > 0))
 		formatString: 0
 		displayFolder: 07 · Corrimientos
+		lineageTag: 7b070927-0144-4661-acc7-a0529f13b2ec
 
-	measure 'Municipios donde cayó el peronismo' =
-			COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), [Corrimiento peronismo (pts)] < 0))
+	measure 'Municipios donde cayó el peronismo' = COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), [Corrimiento peronismo (pts)] < 0))
 		formatString: 0
 		displayFolder: 07 · Corrimientos
+		lineageTag: 413cba45-5d3e-462c-b391-3898363515e0
 
-	measure 'Tamaño por electores' =
-			[Electores]
+	measure 'Tamaño por electores' = [Electores]
 		formatString: #,0
 		displayFolder: 08 · Dónde se decide
+		lineageTag: 5c9433c6-0a94-4cc7-a9ba-cbbaed2a0e46
 
-	measure 'URL Wikipedia' =
-			VAR u = SELECTEDVALUE(dim_municipio[wikipedia_url]) RETURN IF(ISBLANK(u) || u = "", "https://es.wikipedia.org/wiki/Partido_de_" & SUBSTITUTE(SELECTEDVALUE(dim_municipio[municipio], "Buenos_Aires"), " ", "_"), u)
-		displayFolder: 04 · Textos y colores
-		dataCategory: WebUrl
-
-	measure 'URL Google Maps' =
-			"https://www.google.com/maps/search/Partido+de+" & SUBSTITUTE(SELECTEDVALUE(dim_municipio[municipio], "Buenos Aires"), " ", "+") & "+Buenos+Aires"
-		displayFolder: 04 · Textos y colores
-		dataCategory: WebUrl
-
-	measure 'URL Noticias' =
-			"https://news.google.com/search?q=%22" & SUBSTITUTE(SELECTEDVALUE(dim_municipio[municipio], "Provincia de Buenos Aires"), " ", "+") & "%22+intendente&hl=es-419&gl=AR"
-		displayFolder: 04 · Textos y colores
-		dataCategory: WebUrl
-
-	measure 'Margen absoluto (pts)' =
-			ABS([Margen P-D (pts)])
+	measure 'Margen absoluto (pts)' = ABS([Margen P-D (pts)])
 		formatString: 0.0
 		displayFolder: 08 · Dónde se decide
+		lineageTag: 9eec4e0e-19c0-4674-b6e9-ff1cee423af4
 
-	measure 'Votos para dar vuelta' =
-			ABS([Diferencia de votos]) / 2
+	measure 'Votos para dar vuelta' = ABS([Diferencia de votos]) / 2
 		formatString: #,0
 		displayFolder: 08 · Dónde se decide
+		lineageTag: bba62f02-7769-4f6a-8d08-92310e9c559e
 
-	measure 'Municipios bisagra' =
-			COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), ABS([Margen P-D (pts)]) < 5))
+	measure 'Municipios bisagra' = COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), ABS([Margen P-D (pts)]) < 5))
 		formatString: 0
 		displayFolder: 08 · Dónde se decide
+		lineageTag: 56c4abc1-877d-4dcd-aa18-24fd187a044e
 
-	measure 'Electores en bisagras' =
-			SUMX(FILTER(VALUES(dim_municipio[cod_indec]), ABS([Margen P-D (pts)]) < 5), [Electores])
+	measure 'Electores en bisagras' = SUMX(FILTER(VALUES(dim_municipio[cod_indec]), ABS([Margen P-D (pts)]) < 5), [Electores])
 		formatString: #,0
 		displayFolder: 08 · Dónde se decide
+		lineageTag: e525eb9a-9f6c-4a6e-a7e0-a40b19ed3dbe
 
-	measure '% del padrón en bisagras' =
-			DIVIDE([Electores en bisagras], [Electores provincia])
+	measure '% del padrón en bisagras' = DIVIDE([Electores en bisagras], [Electores provincia])
 		formatString: 0.0%
 		displayFolder: 08 · Dónde se decide
+		lineageTag: c0270b19-32ce-4a18-baeb-e4f58339ff5f
 
-	measure 'Color intendente' =
-			SELECTEDVALUE(dim_municipio[color_fuerza], "#9A93AD")
+	measure 'Color intendente' = SELECTEDVALUE(dim_municipio[color_fuerza], "#9A93AD")
 		displayFolder: 04 · Textos y colores
+		lineageTag: 57ac5510-5b0e-4d39-ae59-9ee51114d177
 
-	measure 'Fuerza del intendente' =
-			SELECTEDVALUE(dim_municipio[fuerza_intendente], "—")
+	measure 'Fuerza del intendente' = SELECTEDVALUE(dim_municipio[fuerza_intendente], "—")
 		displayFolder: 09 · Intendentes
+		lineageTag: 43127a10-8999-4e91-bb7a-61a3224db449
 
-	measure 'Color reelección' =
-			SELECTEDVALUE(dim_municipio[color_reeleccion], "#9A93AD")
+	measure 'Color reelección' = SELECTEDVALUE(dim_municipio[color_reeleccion], "#9A93AD")
 		displayFolder: 04 · Textos y colores
+		lineageTag: 6db87f1a-51dc-40fe-b421-6903bd3ee26e
 
-	measure 'Reelección 2027' =
-			SELECTEDVALUE(dim_municipio[reeleccion_2027], "—")
+	measure 'Reelección 2027' = SELECTEDVALUE(dim_municipio[reeleccion_2027], "—")
 		displayFolder: 09 · Intendentes
+		lineageTag: a22f95b7-20c5-4db5-be7d-c0503bdb6b8c
 
-	measure Uno =
-			IF(HASONEVALUE(dim_municipio[cod_indec]), 1)
+	measure Uno = IF(HASONEVALUE(dim_municipio[cod_indec]), 1)
 		formatString: 0
 		displayFolder: 09 · Intendentes
+		lineageTag: 7ec36eea-235a-44dd-811c-22a2a3533a6c
 
-	measure 'Intendentes de Fuerza Patria' =
-			CALCULATE([Municipios], dim_municipio[fuerza_intendente] = "Fuerza Patria")
+	measure 'Intendentes de Fuerza Patria' = CALCULATE([Municipios], dim_municipio[fuerza_intendente] = "Fuerza Patria")
 		formatString: 0
 		displayFolder: 09 · Intendentes
+		lineageTag: 9ccd1833-f58f-49c0-920b-3fab31797664
 
-	measure 'Pueden reelegir' =
-			CALCULATE([Municipios], dim_municipio[reeleccion_2027] = "Puede ir por la reelección")
+	measure 'Pueden reelegir' = CALCULATE([Municipios], dim_municipio[reeleccion_2027] = "Puede ir por la reelección")
 		formatString: 0
 		displayFolder: 09 · Intendentes
+		lineageTag: 89c4e7c6-69c0-4dc3-bce9-f3ba03d6c706
 
-	measure 'No pueden reelegir' =
-			CALCULATE([Municipios], dim_municipio[reeleccion_2027] = "No puede: cumple su segundo mandato")
+	measure 'No pueden reelegir' = CALCULATE([Municipios], dim_municipio[reeleccion_2027] = "No puede: cumple su segundo mandato")
 		formatString: 0
 		displayFolder: 09 · Intendentes
+		lineageTag: 727aab61-898b-459c-929f-b4e2835a476c
 
-	measure Interinos =
-			CALCULATE([Municipios], dim_municipio[reeleccion_2027] = "Intendente interino")
+	measure Interinos = CALCULATE([Municipios], dim_municipio[reeleccion_2027] = "Intendente interino")
 		formatString: 0
 		displayFolder: 09 · Intendentes
+		lineageTag: 71c07d5b-63bb-4bf1-a7d2-4d8f2d3488f5
 
-	measure '% peronismo esperado 2027' =
-			IF(ISFILTERED(fact_motor_2027[escenario]), AVERAGE(fact_motor_2027[pct_peronismo]), CALCULATE(AVERAGE(fact_motor_2027[pct_peronismo]), fact_motor_2027[escenario_clave] = "A")) / 100
+	measure '% peronismo esperado 2027' = IF(ISFILTERED(fact_motor_2027[escenario]), AVERAGE(fact_motor_2027[pct_peronismo]), CALCULATE(AVERAGE(fact_motor_2027[pct_peronismo]), fact_motor_2027[escenario_clave] = "A")) / 100
 		formatString: 0.0%
 		displayFolder: 03 · Pronóstico 2027
+		lineageTag: 247f87bf-1a02-434b-99c4-3c8ea669b3ea
 
-	measure 'Sim votos peronismo' =
-			SUMX(VALUES(dim_municipio[cod_indec]), VAR T = CALCULATE([Votos], REMOVEFILTERS(dim_espacio)) VAR P = [Votos peronismo] VAR D = [Votos derecha] RETURN MAX(0, P + T * (SELECTEDVALUE(sim_swing[Corrimiento uniforme (pts)], 0) / 100) + (T - P - D) * (SELECTEDVALUE(sim_terceros[Terceros que van al peronismo (%)], 0) / 100)))
+	measure 'Sim votos peronismo' = SUMX(VALUES(dim_municipio[cod_indec]), VAR T = CALCULATE([Votos], REMOVEFILTERS(dim_espacio)) VAR P = [Votos peronismo] VAR D = [Votos derecha] RETURN MAX(0, P + T * (SELECTEDVALUE(sim_swing[Corrimiento uniforme (pts)], 0) / 100) + (T - P - D) * (SELECTEDVALUE(sim_terceros[Terceros que van al peronismo (%)], 0) / 100)))
 		formatString: #,0
 		displayFolder: 10 · Simulador
+		lineageTag: 4e72e67c-a9b6-41ec-9c65-7c50a011b02c
 
-	measure 'Sim votos LLA+PRO' =
-			SUMX(VALUES(dim_municipio[cod_indec]), VAR T = CALCULATE([Votos], REMOVEFILTERS(dim_espacio)) VAR D = [Votos derecha] RETURN MAX(0, D * (1 - (SELECTEDVALUE(sim_division[LLA + PRO que se va a otra lista (%)], 0) / 100)) - T * (SELECTEDVALUE(sim_swing[Corrimiento uniforme (pts)], 0) / 100)))
+	measure 'Sim votos LLA+PRO' = SUMX(VALUES(dim_municipio[cod_indec]), VAR T = CALCULATE([Votos], REMOVEFILTERS(dim_espacio)) VAR D = [Votos derecha] RETURN MAX(0, D * (1 - (SELECTEDVALUE(sim_division[LLA + PRO que se va a otra lista (%)], 0) / 100)) - T * (SELECTEDVALUE(sim_swing[Corrimiento uniforme (pts)], 0) / 100)))
 		formatString: #,0
 		displayFolder: 10 · Simulador
+		lineageTag: ca6bc268-50b3-4613-b2c9-e8e3d7020da8
 
-	measure 'Sim votos total' =
-			SUMX(VALUES(dim_municipio[cod_indec]), CALCULATE([Votos], REMOVEFILTERS(dim_espacio)))
+	measure 'Sim votos total' = SUMX(VALUES(dim_municipio[cod_indec]), CALCULATE([Votos], REMOVEFILTERS(dim_espacio)))
 		formatString: #,0
 		displayFolder: 10 · Simulador
+		lineageTag: f521fc96-e3dd-4be8-bcbf-40a958d37fb3
 
-	measure 'Sim % peronismo' =
-			DIVIDE([Sim votos peronismo], [Sim votos total])
+	measure 'Sim % peronismo' = DIVIDE([Sim votos peronismo], [Sim votos total])
 		formatString: 0.0%
 		displayFolder: 10 · Simulador
+		lineageTag: 19aa2622-9e6f-43cc-9373-34dc341bdb3c
 
-	measure 'Sim % LLA+PRO' =
-			DIVIDE([Sim votos LLA+PRO], [Sim votos total])
+	measure 'Sim % LLA+PRO' = DIVIDE([Sim votos LLA+PRO], [Sim votos total])
 		formatString: 0.0%
 		displayFolder: 10 · Simulador
+		lineageTag: a5372059-37dd-47b8-b9d3-d14b899ccb3a
 
-	measure 'Sim margen (pts)' =
-			DIVIDE([Sim votos peronismo] - [Sim votos LLA+PRO], [Sim votos total]) * 100
+	measure 'Sim margen (pts)' = DIVIDE([Sim votos peronismo] - [Sim votos LLA+PRO], [Sim votos total]) * 100
 		formatString: +0.0;-0.0;0
 		displayFolder: 10 · Simulador
+		lineageTag: 4fc59d97-cf78-47f6-820a-883fcd80b122
 
-	measure 'Sim ganador' =
-			IF([Sim votos peronismo] >= [Sim votos LLA+PRO], "Peronismo", "LLA + PRO")
+	measure 'Sim ganador' = IF([Sim votos peronismo] >= [Sim votos LLA+PRO], "Peronismo", "LLA + PRO")
 		displayFolder: 10 · Simulador
+		lineageTag: d7dce349-76eb-4e03-8449-60a6eff5100c
 
-	measure 'Sim municipios peronistas' =
-			COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), [Sim votos peronismo] > [Sim votos LLA+PRO]))
+	measure 'Sim municipios peronistas' = COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), [Sim votos peronismo] > [Sim votos LLA+PRO]))
 		formatString: 0
 		displayFolder: 10 · Simulador
+		lineageTag: 722bede2-d5c7-4d03-a5ac-ff690385711d
 
-	measure 'Sim municipios que cambian' =
-			COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), ([Sim votos peronismo] > [Sim votos LLA+PRO]) <> ([Votos peronismo] > [Votos derecha])))
+	measure 'Sim municipios que cambian' = COUNTROWS(FILTER(VALUES(dim_municipio[cod_indec]), ([Sim votos peronismo] > [Sim votos LLA+PRO]) <> ([Votos peronismo] > [Votos derecha])))
 		formatString: 0
 		displayFolder: 10 · Simulador
+		lineageTag: c09bc616-bc9e-4599-884c-4f754edcd8b1
 
-	measure 'Color sim' =
-			IF([Sim margen (pts)] >= 0, "#2F80ED", "#6A1B9A")
+	measure 'Color sim' = IF([Sim margen (pts)] >= 0, "#2F80ED", "#6A1B9A")
 		displayFolder: 04 · Textos y colores
+		lineageTag: c509fa4a-3036-4f4f-8826-506eba2e6094
 
 	measure 'SVG barra simulación' =
 			VAR p = [Sim votos peronismo]
@@ -790,16 +789,32 @@ table Medidas
 			    & "</svg>"
 			RETURN "data:image/svg+xml;utf8," & SUBSTITUTE(SUBSTITUTE(svg, "%", "%25"), "#", "%23")
 		displayFolder: 10 · Simulador
+		lineageTag: d9986d0a-fd6b-4d27-a7bf-79d5693b7ef1
 		dataCategory: ImageUrl
+
+	measure 'URL Wikipedia' = VAR u = SELECTEDVALUE(dim_municipio[wikipedia_url]) RETURN IF(ISBLANK(u) || u = "", "https://es.wikipedia.org/wiki/Partido_de_" & SUBSTITUTE(SELECTEDVALUE(dim_municipio[municipio], "Buenos_Aires"), " ", "_"), u)
+		displayFolder: 04 · Textos y colores
+		lineageTag: de3687de-c831-4665-b941-aa801e1bce53
+		dataCategory: WebUrl
+
+	measure 'URL Google Maps' = "https://www.google.com/maps/search/Partido+de+" & SUBSTITUTE(SELECTEDVALUE(dim_municipio[municipio], "Buenos Aires"), " ", "+") & "+Buenos+Aires"
+		displayFolder: 04 · Textos y colores
+		lineageTag: bc990049-78a3-47c0-b324-3787bd13b60b
+		dataCategory: WebUrl
+
+	measure 'URL Noticias' = "https://news.google.com/search?q=%22" & SUBSTITUTE(SELECTEDVALUE(dim_municipio[municipio], "Provincia de Buenos Aires"), " ", "+") & "%22+intendente&hl=es-419&gl=AR"
+		displayFolder: 04 · Textos y colores
+		lineageTag: 1a72c2ef-ed11-4f1c-8e4c-7bd3ac0a1ed0
+		dataCategory: WebUrl
 
 	column Valor
 		dataType: string
+		isHidden
+		lineageTag: b5f2a1b4-ffbe-4dd6-a94f-a36ce461ef60
 		summarizeBy: none
 		sourceColumn: [Value]
-		isHidden
 
 	partition Medidas = calculated
 		mode: import
-		source =
-				{BLANK()}
+		source = {BLANK()}
 

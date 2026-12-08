@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "mapa_31_tableEx",
   "position": {
     "x": 772,
     "y": 666,
     "z": 3100,
-    "width": 380,
     "height": 224,
+    "width": 380,
     "tabOrder": 3100
   },
   "visual": {
@@ -78,8 +78,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

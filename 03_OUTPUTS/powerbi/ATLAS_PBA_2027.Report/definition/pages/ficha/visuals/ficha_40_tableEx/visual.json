@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "ficha_40_tableEx",
   "position": {
     "x": 462,
     "y": 564,
     "z": 4000,
-    "width": 1128,
     "height": 326,
+    "width": 1128,
     "tabOrder": 4000
   },
   "visual": {
@@ -138,8 +138,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

@@ -1,38 +1,46 @@
 table escenarios_2027
+	lineageTag: 53386cf6-6489-47fe-a0b0-47e09522c0f1
 
 	column escenario
 		dataType: string
+		lineageTag: f52be12c-291b-4903-b2c2-3deaaa224bc6
 		summarizeBy: none
 		sourceColumn: escenario
 
 	column grupo
 		dataType: string
+		lineageTag: 109a4f1d-5fbe-411e-9b75-5d3b229dd4c7
 		summarizeBy: none
 		sourceColumn: grupo
 
 	column margen_p10
 		dataType: double
+		lineageTag: a01b6fe5-513f-4ba2-8861-7696cc43c707
 		summarizeBy: none
 		sourceColumn: margen_p10
 
 	column margen
 		dataType: double
+		lineageTag: 2df92305-bbb0-4ba0-9a78-a3654a961a97
 		summarizeBy: none
 		sourceColumn: margen
 
 	column margen_p90
 		dataType: double
+		lineageTag: cff3b8bb-44c4-42b6-b1a5-640890641e6f
 		summarizeBy: none
 		sourceColumn: margen_p90
 
 	column p_gana_peronismo
 		dataType: double
 		formatString: 0%
+		lineageTag: f41b9cb6-1125-4178-915a-911734f3c9d1
 		summarizeBy: none
 		sourceColumn: p_gana_peronismo
 
 	column municipios_peronistas
 		dataType: double
+		lineageTag: 4052009e-90c3-4bec-8ca6-23bbfcd6423a
 		summarizeBy: none
 		sourceColumn: municipios_peronistas
 

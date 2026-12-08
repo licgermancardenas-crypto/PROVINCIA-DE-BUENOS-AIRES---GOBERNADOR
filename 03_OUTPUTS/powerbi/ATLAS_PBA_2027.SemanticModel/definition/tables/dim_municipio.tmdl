@@ -1,354 +1,418 @@
 table dim_municipio
+	lineageTag: 3a68b62c-3453-4b19-917f-b43652fe1170
 
 	column cod_indec
 		dataType: int64
+		isKey
 		formatString: 0
+		lineageTag: 47146365-8067-4156-89e0-46d6d4101ac1
 		summarizeBy: none
 		sourceColumn: cod_indec
-		isKey
 
 	column municipio
 		dataType: string
+		lineageTag: 961aa348-aa7c-4bd1-807b-c4c635047481
 		summarizeBy: none
 		sourceColumn: municipio
 
 	column seccion
 		dataType: string
+		lineageTag: f01c91e5-0eab-42c3-9ab8-c578476b7c4c
 		summarizeBy: none
 		sourceColumn: seccion
 		sortByColumn: seccion_num
 
 	column seccion_num
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: 10864898-f37a-4f24-9ff5-42451ef90634
 		summarizeBy: none
 		sourceColumn: seccion_num
-		isHidden
 
 	column zona
 		dataType: string
+		lineageTag: 56b290b9-cae4-4081-a74b-6803cc9e25f5
 		summarizeBy: none
 		sourceColumn: zona
 
 	column region
 		dataType: string
+		lineageTag: 93f8100c-2316-4b4a-9b6d-f035e433b05d
 		summarizeBy: none
 		sourceColumn: region
 
 	column pob
 		dataType: int64
 		formatString: 0
+		lineageTag: af41ebaf-f686-4fea-b20e-ee73f761b794
 		summarizeBy: sum
 		sourceColumn: pob
 
 	column pob26
 		dataType: int64
 		formatString: 0
+		lineageTag: 284a7298-834a-4050-b04b-45bccc7d6f7e
 		summarizeBy: sum
 		sourceColumn: pob26
 
 	column km2
 		dataType: double
+		lineageTag: 32369351-a70d-4e41-ab36-da747bd62199
 		summarizeBy: sum
 		sourceColumn: km2
 
 	column dens
 		dataType: double
+		lineageTag: 73d12194-f509-4090-80e3-1f56ddc07bec
 		summarizeBy: none
 		sourceColumn: dens
 
 	column hogares
 		dataType: double
+		lineageTag: 2ff73c25-9b17-4f7f-b3b9-530f68cd816d
 		summarizeBy: sum
 		sourceColumn: hogares
 
 	column agua
 		dataType: double
+		lineageTag: a964bbd4-99ad-4130-84f5-cf86fa1ae5b8
 		summarizeBy: none
 		sourceColumn: agua
 
 	column cloaca
 		dataType: double
+		lineageTag: 6ae0a2ca-0bdd-4546-a8a4-503b7faafa2d
 		summarizeBy: none
 		sourceColumn: cloaca
 
 	column gas
 		dataType: double
+		lineageTag: 699ab2e5-fcf4-499b-bc2d-01b6f06ed3d9
 		summarizeBy: none
 		sourceColumn: gas
 
 	column nbi
 		dataType: double
+		lineageTag: 2da6931b-9f60-476c-92b1-d1876e17f1f2
 		summarizeBy: none
 		sourceColumn: nbi
 
 	column pct_univ
 		dataType: double
+		lineageTag: 95b91fd4-ec34-4f47-9382-e3a8e2882fbb
 		summarizeBy: none
 		sourceColumn: pct_univ
 
 	column pct_65
 		dataType: double
+		lineageTag: a36d6228-e510-4417-b99a-b30867d6dd0b
 		summarizeBy: none
 		sourceColumn: pct_65
 
 	column pct_18_29
 		dataType: double
+		lineageTag: d70c1a0e-9965-43f8-848a-eab3ec9cb732
 		summarizeBy: none
 		sourceColumn: pct_18_29
 
 	column pct_extranjeros
 		dataType: double
+		lineageTag: 7fc1cbf5-d54b-4dad-bb95-386ca01a5f18
 		summarizeBy: none
 		sourceColumn: pct_extranjeros
 
 	column pct_internet
 		dataType: double
+		lineageTag: 15e0c896-0457-4a32-b1a6-f43fcd1dafa0
 		summarizeBy: none
 		sourceColumn: pct_internet
 
 	column pct_sin_obra_social
 		dataType: double
+		lineageTag: 62b5237c-c7f2-4265-a3cf-8207b06f736f
 		summarizeBy: none
 		sourceColumn: pct_sin_obra_social
 
 	column pct_barrio_popular
 		dataType: double
+		lineageTag: 4b92ce36-a337-4729-b892-a02a9e29280e
 		summarizeBy: none
 		sourceColumn: pct_barrio_popular
 
 	column barrios_populares
 		dataType: double
+		lineageTag: 4d1924af-33e6-4905-b3d9-13273213ab04
 		summarizeBy: sum
 		sourceColumn: barrios_populares
 
 	column escuelas
 		dataType: double
+		lineageTag: 1d814f7a-2c7b-47ab-97de-60d01b83279b
 		summarizeBy: sum
 		sourceColumn: escuelas
 
 	column matricula
 		dataType: double
+		lineageTag: 068f84ab-fd86-4f5f-b875-742b8d8d0265
 		summarizeBy: sum
 		sourceColumn: matricula
 
 	column centros_salud
 		dataType: double
+		lineageTag: 927bd370-65bb-447e-9b8a-3e7a9d584e27
 		summarizeBy: sum
 		sourceColumn: centros_salud
 
 	column caps
 		dataType: double
+		lineageTag: b771150d-39e6-4ad7-806b-ffcbcb75377a
 		summarizeBy: sum
 		sourceColumn: caps
 
 	column transferencias_hab
 		dataType: int64
 		formatString: 0
+		lineageTag: f0451c58-a285-4d7f-939f-95547205c377
 		summarizeBy: none
 		sourceColumn: transferencias_hab
 
 	column gasto_hab
 		dataType: double
+		lineageTag: 60d3fabc-dc82-4f70-86b2-6ab62d2c3396
 		summarizeBy: none
 		sourceColumn: gasto_hab
 
 	column transparencia_asap
 		dataType: int64
 		formatString: 0
+		lineageTag: 19da1b38-e5ac-4cad-b312-69aa25725fd3
 		summarizeBy: none
 		sourceColumn: transparencia_asap
 
 	column semaforo
 		dataType: string
+		lineageTag: 35d125c6-dbfd-493e-a255-4dd541259e78
 		summarizeBy: none
 		sourceColumn: semaforo
 
 	column tasa_homicidios
 		dataType: double
+		lineageTag: de6e1db1-17b9-420f-88df-f830b213c22e
 		summarizeBy: none
 		sourceColumn: tasa_homicidios
 
 	column mortalidad_infantil
 		dataType: double
+		lineageTag: dab419b4-d3f9-4fda-9fd8-58f3f695024c
 		summarizeBy: none
 		sourceColumn: mortalidad_infantil
 
 	column intendente
 		dataType: string
+		lineageTag: 70d14179-6d7e-4245-99e8-8c912f873f20
 		summarizeBy: none
 		sourceColumn: intendente
 
 	column intendente_espacio
 		dataType: string
+		lineageTag: b9e8f6f8-0661-4509-bff9-d081b62c9901
 		summarizeBy: none
 		sourceColumn: intendente_espacio
 
 	column fuerza_intendente
 		dataType: string
+		lineageTag: 677142c8-3a72-46d8-b5d0-05a9ce3e5826
 		summarizeBy: none
 		sourceColumn: fuerza_intendente
 
 	column intendente_partido
 		dataType: string
+		lineageTag: 6ecdfcd8-a7fa-44bf-801f-79326f97e031
 		summarizeBy: none
 		sourceColumn: intendente_partido
 
 	column intendente_situacion
 		dataType: string
+		lineageTag: 3ac56458-2508-4217-bcb0-7ed58276e3e5
 		summarizeBy: none
 		sourceColumn: intendente_situacion
 
 	column intendente_desde
 		dataType: string
+		lineageTag: 544876fa-c50a-44e2-b4e1-f1a6dce6c8d3
 		summarizeBy: none
 		sourceColumn: intendente_desde
 
 	column electo_2023
 		dataType: string
+		lineageTag: b63c945a-7b22-4c5e-ba9f-d3f2701c5f43
 		summarizeBy: none
 		sourceColumn: electo_2023
 
 	column electo_partido_2023
 		dataType: string
+		lineageTag: 9e404eee-5681-48de-853b-d3af1578b6eb
 		summarizeBy: none
 		sourceColumn: electo_partido_2023
 
 	column electo_alianza_2023
 		dataType: string
+		lineageTag: 54bb85a7-d891-460c-bac5-e94f08a9b9f1
 		summarizeBy: none
 		sourceColumn: electo_alianza_2023
 
 	column reelecto_2023
 		dataType: string
+		lineageTag: a389789c-7a56-4f78-8f81-76898bfb1ad5
 		summarizeBy: none
 		sourceColumn: reelecto_2023
 
 	column foto_url
 		dataType: string
+		lineageTag: edba0c6e-5c6f-4b56-88bd-c2951f8e8baa
+		dataCategory: ImageUrl
 		summarizeBy: none
 		sourceColumn: foto_url
-		dataCategory: ImageUrl
 
 	column foto_credito
 		dataType: string
+		isHidden
+		lineageTag: b7daab10-e808-4115-b11d-ca3e95f812f1
 		summarizeBy: none
 		sourceColumn: foto_credito
-		isHidden
 
 	column wikipedia_url
 		dataType: string
+		lineageTag: 20418b68-be0a-45c3-bcf9-f2c7549ae8b3
+		dataCategory: WebUrl
 		summarizeBy: none
 		sourceColumn: wikipedia_url
-		dataCategory: WebUrl
 
 	column ubicacion
 		dataType: string
+		isHidden
+		lineageTag: 43d323fe-e9d3-4487-8c7c-65d614c51209
 		summarizeBy: none
 		sourceColumn: ubicacion
-		isHidden
 
 	column simulador_url
 		dataType: string
+		isHidden
+		lineageTag: ccd8de4c-a33a-42fa-9aed-ea2de6b1a797
 		summarizeBy: none
 		sourceColumn: simulador_url
-		isHidden
 
 	column color_fuerza
 		dataType: string
+		isHidden
+		lineageTag: ba5fb736-7de0-403d-87ad-df9dc0da2990
 		summarizeBy: none
 		sourceColumn: color_fuerza
-		isHidden
 
 	column logo_url
 		dataType: string
+		lineageTag: d1ef3bc3-711c-4ccc-927d-9dbb6108fcd7
+		dataCategory: ImageUrl
 		summarizeBy: none
 		sourceColumn: logo_url
-		dataCategory: ImageUrl
 
 	column orden_fuerza
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: 242f451e-09b4-420c-87f3-bba7c45ed2ed
 		summarizeBy: none
 		sourceColumn: orden_fuerza
-		isHidden
 
 	column cx_p
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: 18c5e474-1f88-44e0-8bcc-ab7575364615
 		summarizeBy: none
 		sourceColumn: cx_p
-		isHidden
 
 	column cy_p
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: 2ed6137d-f8e8-499c-99b8-75668dc304e5
 		summarizeBy: none
 		sourceColumn: cy_p
-		isHidden
 
 	column cx_c
 		dataType: double
+		isHidden
+		lineageTag: 87eb58c0-c8c0-485c-9309-2bda177be2ca
 		summarizeBy: none
 		sourceColumn: cx_c
-		isHidden
 
 	column cy_c
 		dataType: double
+		isHidden
+		lineageTag: 6d475320-568b-4c72-8805-f5f16d73fe51
 		summarizeBy: none
 		sourceColumn: cy_c
-		isHidden
 
 	column svg_prov
 		dataType: string
+		isHidden
+		lineageTag: d5571b0c-857e-44a4-8a17-1b4eb0dd8926
 		summarizeBy: none
 		sourceColumn: svg_prov
-		isHidden
 
 	column svg_conu
 		dataType: string
+		isHidden
+		lineageTag: 6ff10854-c93d-4a8d-91c2-99b3776413c0
 		summarizeBy: none
 		sourceColumn: svg_conu
-		isHidden
 
 	column nombre_corto
 		dataType: string
+		isHidden
+		lineageTag: 1509d853-d07c-4021-8fb1-fe2e676dcbae
 		summarizeBy: none
 		sourceColumn: nombre_corto
-		isHidden
 
 	column rotulo_p
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: e7573e30-02d5-48db-b993-5eb7bdfba174
 		summarizeBy: none
 		sourceColumn: rotulo_p
-		isHidden
 
 	column rotulo_c
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: e12f2644-d6fe-4e54-a2d1-d03054d2bf51
 		summarizeBy: none
 		sourceColumn: rotulo_c
-		isHidden
 
 	column reeleccion_2027
 		dataType: string
+		lineageTag: 3750fbe4-ad4b-425d-b11d-2b2096e259a6
 		summarizeBy: none
 		sourceColumn: reeleccion_2027
 		sortByColumn: orden_reeleccion
 
 	column color_reeleccion
 		dataType: string
+		isHidden
+		lineageTag: 05201606-2dc0-48b1-94c5-e553fe96778b
 		summarizeBy: none
 		sourceColumn: color_reeleccion
-		isHidden
 
 	column orden_reeleccion
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: 4659513b-bce5-4b57-b930-49ea9552918b
 		summarizeBy: none
 		sourceColumn: orden_reeleccion
-		isHidden
 
 	partition dim_municipio = m
 		mode: import

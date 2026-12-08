@@ -1,2 +1,5 @@
 expression CarpetaDatos = "E:\PROVINCIA DE BUENOS AIRES ELECCIONES\03_OUTPUTS\powerbi\datos_2027\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: f484e412-41f6-41ec-9f87-1f4f11ad0c10
+
 	annotation PBI_ResultType = Text
+

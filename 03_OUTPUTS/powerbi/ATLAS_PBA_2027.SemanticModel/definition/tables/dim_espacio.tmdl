@@ -1,35 +1,41 @@
 table dim_espacio
+	lineageTag: d94fea41-5402-438d-9de2-cb4d5ecaa7fe
 
 	column espacio
 		dataType: string
+		isKey
+		lineageTag: 81fce3a3-8e20-4471-a627-04b19a6d09be
 		summarizeBy: none
 		sourceColumn: espacio
-		isKey
 
 	column espacio_nombre
 		dataType: string
+		lineageTag: 57445635-c5e0-4480-addc-3e356845d3e8
 		summarizeBy: none
 		sourceColumn: espacio_nombre
 		sortByColumn: orden
 
 	column color
 		dataType: string
+		isHidden
+		lineageTag: 527a0ebb-b0d5-4ed0-bb4f-443b583acac3
 		summarizeBy: none
 		sourceColumn: color
-		isHidden
 
 	column logo_url
 		dataType: string
+		isHidden
+		lineageTag: 8e065538-cb27-4c91-9914-e517bbb283c0
 		summarizeBy: none
 		sourceColumn: logo_url
-		isHidden
 
 	column orden
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: 53ba5210-1be4-4afd-90de-45c8815b480d
 		summarizeBy: none
 		sourceColumn: orden
-		isHidden
 
 	partition dim_espacio = m
 		mode: import

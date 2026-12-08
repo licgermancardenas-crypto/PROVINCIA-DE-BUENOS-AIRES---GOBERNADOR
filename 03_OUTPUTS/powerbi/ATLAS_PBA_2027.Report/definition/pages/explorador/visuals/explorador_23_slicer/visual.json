@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "explorador_23_slicer",
   "position": {
     "x": 902,
     "y": 88,
     "z": 2300,
-    "width": 340,
     "height": 58,
+    "width": 340,
     "tabOrder": 2300
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_municipio.municipio",
-              "nativeQueryRef": "municipio"
+              "nativeQueryRef": "municipio",
+              "active": true
             }
           ]
         }

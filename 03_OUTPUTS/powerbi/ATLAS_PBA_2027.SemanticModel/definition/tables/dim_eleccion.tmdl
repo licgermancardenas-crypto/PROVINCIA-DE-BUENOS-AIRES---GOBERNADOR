@@ -1,13 +1,16 @@
 table dim_eleccion
+	lineageTag: 13cad2d0-ed32-42e1-a53a-3cc815f3729d
 
 	column eleccion
 		dataType: string
+		isKey
+		lineageTag: 96fffee9-aa8b-4207-ad9a-b3f1cbfeca77
 		summarizeBy: none
 		sourceColumn: eleccion
-		isKey
 
 	column rotulo
 		dataType: string
+		lineageTag: 7d8591b3-e746-4868-8bfe-6bd3f6bad0bc
 		summarizeBy: none
 		sourceColumn: rotulo
 		sortByColumn: orden
@@ -15,42 +18,49 @@ table dim_eleccion
 	column anio
 		dataType: int64
 		formatString: 0
+		lineageTag: 9f3f6554-ea21-4ee3-a84c-8d4d9dee1a12
 		summarizeBy: none
 		sourceColumn: anio
 
 	column tipo
 		dataType: string
+		lineageTag: eb1f00db-15b5-4abe-9c32-afa2ef5f7fc6
 		summarizeBy: none
 		sourceColumn: tipo
 
 	column cargo
 		dataType: string
+		lineageTag: 3c420164-b273-4410-a05c-c47cb6e9d184
 		summarizeBy: none
 		sourceColumn: cargo
 
 	column fuente
 		dataType: string
+		isHidden
+		lineageTag: 608186e3-9843-4613-89f4-68a9821caca9
 		summarizeBy: none
 		sourceColumn: fuente
-		isHidden
 
 	column grupo
 		dataType: string
+		lineageTag: de9a9199-29d9-43d4-b619-d056822d6ea0
 		summarizeBy: none
 		sourceColumn: grupo
 
 	column etiqueta
 		dataType: string
+		lineageTag: 49a969a9-8408-458b-964d-d5482e91aa52
 		summarizeBy: none
 		sourceColumn: etiqueta
 		sortByColumn: orden
 
 	column orden
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: 44beeb20-0957-442c-b57c-af22989373c2
 		summarizeBy: none
 		sourceColumn: orden
-		isHidden
 
 	partition dim_eleccion = m
 		mode: import

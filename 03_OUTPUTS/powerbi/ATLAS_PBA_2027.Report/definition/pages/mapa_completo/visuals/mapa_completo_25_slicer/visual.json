@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "mapa_completo_25_slicer",
   "position": {
     "x": 1332,
     "y": 154,
     "z": 2500,
-    "width": 258,
     "height": 58,
+    "width": 258,
     "tabOrder": 2500
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_eleccion.rotulo",
-              "nativeQueryRef": "rotulo"
+              "nativeQueryRef": "rotulo",
+              "active": true
             }
           ]
         }

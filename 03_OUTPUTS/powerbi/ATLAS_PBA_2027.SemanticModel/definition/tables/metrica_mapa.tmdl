@@ -1,13 +1,16 @@
 table metrica_mapa
+	lineageTag: 7c4d3471-f183-4fd6-9f42-f2b3a3990f2f
 
 	column id
 		dataType: int64
+		isHidden
+		lineageTag: ca30f072-f868-432e-aed5-0da8e21dc34f
 		summarizeBy: none
 		sourceColumn: [id]
-		isHidden
 
 	column metrica
 		dataType: string
+		lineageTag: 7f40e782-7715-41a4-b20e-91e89a9d70c8
 		summarizeBy: none
 		sourceColumn: [metrica]
 		sortByColumn: id

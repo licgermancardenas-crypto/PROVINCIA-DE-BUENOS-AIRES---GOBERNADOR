@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "corrimientos_24_slicer",
   "position": {
     "x": 1322,
     "y": 88,
     "z": 2400,
-    "width": 268,
     "height": 58,
+    "width": 268,
     "tabOrder": 2400
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_municipio.zona",
-              "nativeQueryRef": "zona"
+              "nativeQueryRef": "zona",
+              "active": true
             }
           ]
         }

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "mapa_completo_28_slicer",
   "position": {
     "x": 1332,
     "y": 352,
     "z": 2800,
-    "width": 258,
     "height": 58,
+    "width": 258,
     "tabOrder": 2800
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_municipio.municipio",
-              "nativeQueryRef": "municipio"
+              "nativeQueryRef": "municipio",
+              "active": true
             }
           ]
         }

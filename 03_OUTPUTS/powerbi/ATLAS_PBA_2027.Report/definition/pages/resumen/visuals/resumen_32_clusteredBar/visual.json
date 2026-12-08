@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "resumen_32_clusteredBar",
   "position": {
     "x": 752,
     "y": 252,
     "z": 3200,
-    "width": 410,
     "height": 300,
+    "width": 410,
     "tabOrder": 3200
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_espacio.espacio_nombre",
-              "nativeQueryRef": "espacio_nombre"
+              "nativeQueryRef": "espacio_nombre",
+              "active": true
             }
           ]
         },
@@ -66,8 +67,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

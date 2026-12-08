@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "secciones_31_tableEx",
   "position": {
     "x": 702,
     "y": 562,
     "z": 3100,
-    "width": 888,
     "height": 328,
+    "width": 888,
     "tabOrder": 3100
   },
   "visual": {
@@ -168,8 +168,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {

@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "corrimientos_33_scatterChart",
   "position": {
     "x": 1092,
     "y": 662,
     "z": 3300,
-    "width": 498,
     "height": 228,
+    "width": 498,
     "tabOrder": 3300
   },
   "visual": {
@@ -27,7 +27,27 @@
                 }
               },
               "queryRef": "dim_municipio.municipio",
-              "nativeQueryRef": "municipio"
+              "nativeQueryRef": "municipio",
+              "active": true
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Electores"
+                }
+              },
+              "queryRef": "Medidas.Electores",
+              "nativeQueryRef": "Electores",
+              "displayName": "Electores"
             }
           ]
         },
@@ -46,6 +66,7 @@
               },
               "queryRef": "Medidas.Hogares con NBI %",
               "nativeQueryRef": "NBI",
+              "active": true,
               "displayName": "NBI"
             }
           ]
@@ -66,25 +87,6 @@
               "queryRef": "Medidas.Corrimiento peronismo (pts)",
               "nativeQueryRef": "Corrimiento",
               "displayName": "Corrimiento"
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Electores"
-                }
-              },
-              "queryRef": "Medidas.Electores",
-              "nativeQueryRef": "Electores",
-              "displayName": "Electores"
             }
           ]
         }

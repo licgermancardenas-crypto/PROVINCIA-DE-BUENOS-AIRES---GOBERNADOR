@@ -7,9 +7,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["CarpetaDatos", "dim_municipio", "dim_eleccion", "dim_espacio", "fact_votos", "fact_participacion", "fact_motor_2027", "escenarios_2027", "metrica_mapa", "secciones", "circuitos", "metrica_circuito", "eleccion_base", "sim_swing", "sim_terceros", "sim_division", "Medidas"]
+annotation PBI_QueryOrder = ["CarpetaDatos","dim_municipio","dim_eleccion","dim_espacio","fact_votos","fact_participacion","fact_motor_2027","escenarios_2027","secciones","circuitos"]
 
 annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
 
 ref table dim_municipio
 ref table dim_eleccion
@@ -27,3 +29,6 @@ ref table sim_swing
 ref table sim_terceros
 ref table sim_division
 ref table Medidas
+
+ref cultureInfo es-ES
+

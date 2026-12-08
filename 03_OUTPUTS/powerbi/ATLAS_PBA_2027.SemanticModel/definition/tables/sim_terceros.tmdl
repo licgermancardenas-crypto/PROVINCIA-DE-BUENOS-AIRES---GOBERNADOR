@@ -1,13 +1,14 @@
 table sim_terceros
+	lineageTag: b2324e33-1ee8-4327-99ee-bf786843fdca
 
 	column 'Terceros que van al peronismo (%)'
 		dataType: double
 		formatString: 0
+		lineageTag: b9fa32af-9234-4a55-9ba5-f5ea8eb696fc
 		summarizeBy: none
 		sourceColumn: [Value]
 
 	partition sim_terceros = calculated
 		mode: import
-		source =
-				GENERATESERIES(0, 100, 10)
+		source = GENERATESERIES(0, 100, 10)
 

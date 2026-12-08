@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "mapa_23_slicer",
   "position": {
     "x": 1052,
     "y": 88,
     "z": 2300,
-    "width": 280,
     "height": 58,
+    "width": 280,
     "tabOrder": 2300
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "dim_municipio.seccion",
-              "nativeQueryRef": "seccion"
+              "nativeQueryRef": "seccion",
+              "active": true
             }
           ]
         }

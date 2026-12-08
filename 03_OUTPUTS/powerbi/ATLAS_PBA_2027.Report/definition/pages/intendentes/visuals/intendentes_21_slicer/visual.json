@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "intendentes_21_slicer",
   "position": {
     "x": 222,
     "y": 88,
     "z": 2100,
-    "width": 520,
     "height": 58,
+    "width": 520,
     "tabOrder": 2100
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "metrica_mapa.metrica",
-              "nativeQueryRef": "metrica"
+              "nativeQueryRef": "metrica",
+              "active": true
             }
           ]
         }
@@ -208,7 +209,6 @@
           }
         },
         "type": "Categorical",
-        "howCreated": "User",
         "filter": {
           "Version": 2,
           "From": [
@@ -254,7 +254,8 @@
               }
             }
           ]
-        }
+        },
+        "howCreated": "User"
       }
     ]
   }

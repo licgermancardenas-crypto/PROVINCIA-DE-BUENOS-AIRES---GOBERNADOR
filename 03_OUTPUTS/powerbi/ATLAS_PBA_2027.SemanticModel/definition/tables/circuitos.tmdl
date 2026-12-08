@@ -1,114 +1,136 @@
 table circuitos
+	lineageTag: 972f2c58-09c2-4790-b18d-33c25c057645
 
 	column circuito
 		dataType: string
+		isKey
+		lineageTag: 50d5f53c-a2b1-4a49-bb0b-15285ba7b2b9
 		summarizeBy: none
 		sourceColumn: circuito
-		isKey
 
 	column cod_indec
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: f796130f-529e-4d13-aa33-4391cf6b4056
 		summarizeBy: none
 		sourceColumn: cod_indec
-		isHidden
 
 	column lon
 		dataType: double
+		isHidden
+		lineageTag: 3185d97e-bd8f-471b-9cc0-dbe75da443bc
 		summarizeBy: none
 		sourceColumn: lon
-		isHidden
 
 	column lat
 		dataType: double
+		isHidden
+		lineageTag: d57680a5-d922-4aa3-92e7-aeea3d5b0dd6
 		summarizeBy: none
 		sourceColumn: lat
-		isHidden
 
 	column path_p
 		dataType: string
+		isHidden
+		lineageTag: 00b01b84-2a75-44e3-acfa-82d16cbf3efd
 		summarizeBy: none
 		sourceColumn: path_p
-		isHidden
 
 	column path_c
 		dataType: string
+		isHidden
+		lineageTag: d8c0dbab-eab6-46db-a749-50b742ea2030
 		summarizeBy: none
 		sourceColumn: path_c
-		isHidden
 
 	column cabecera
 		dataType: string
+		lineageTag: 6dc5238b-d6eb-407e-a2b5-75bf8b96f900
 		summarizeBy: none
 		sourceColumn: cabecera
 
 	column per_D2025
 		dataType: double
+		lineageTag: 54e40a47-1690-454e-9bf3-26ad95eefae0
 		summarizeBy: none
 		sourceColumn: per_D2025
 
 	column der_D2025
 		dataType: double
+		lineageTag: ac6299bb-b5ed-4659-9e90-f18d2695f024
 		summarizeBy: none
 		sourceColumn: der_D2025
 
 	column part_D2025
 		dataType: double
+		lineageTag: d039760b-7fd0-430c-9194-aa548e014556
 		summarizeBy: none
 		sourceColumn: part_D2025
 
 	column votos_D2025
 		dataType: double
+		lineageTag: 40eac5b9-6201-4cab-afb4-5f31be5d6e98
 		summarizeBy: sum
 		sourceColumn: votos_D2025
 
 	column per_G2023
 		dataType: double
+		lineageTag: 11792941-40ef-4cb7-b4d5-bdd149668bf0
 		summarizeBy: none
 		sourceColumn: per_G2023
 
 	column der_G2023
 		dataType: double
+		lineageTag: 9a22dfb7-b333-4756-b2db-047fecb4445d
 		summarizeBy: none
 		sourceColumn: der_G2023
 
 	column nbi
 		dataType: double
+		lineageTag: 72218104-1512-4a0d-9e73-aec969dc963f
 		summarizeBy: none
 		sourceColumn: nbi
 
 	column univ
 		dataType: double
+		lineageTag: 47ff4036-3de2-4feb-aa26-893a210cf383
 		summarizeBy: none
 		sourceColumn: univ
 
 	column pob
 		dataType: double
+		lineageTag: 6188676c-e7a0-4851-9fc4-b343ac6c4e3b
 		summarizeBy: sum
 		sourceColumn: pob
 
 	column bp
 		dataType: double
+		lineageTag: 47231536-79cc-4e89-920b-c823082de58e
 		summarizeBy: none
 		sourceColumn: bp
 
 	column ganador_2025
 		dataType: string
+		lineageTag: 7be95b1c-5379-434c-86a8-284a240547b7
 		summarizeBy: none
 		sourceColumn: ganador_2025
 
 	column margen_2025
 		dataType: double
+		lineageTag: 399d780a-81db-4504-9ba4-b9e0d4109a4c
 		summarizeBy: none
 		sourceColumn: margen_2025
 
 	column cambio_peronismo
 		dataType: double
+		lineageTag: cdb02ef0-7d94-45f3-864c-127f6d7f2a5c
 		summarizeBy: none
 		sourceColumn: cambio_peronismo
 
 	column circuito_n
 		dataType: string
+		lineageTag: 09c1f0ba-8cb5-4bce-87bf-7b211b770c70
 		summarizeBy: none
 		sourceColumn: circuito_n
 

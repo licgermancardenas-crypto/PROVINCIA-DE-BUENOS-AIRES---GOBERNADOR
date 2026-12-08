@@ -1,98 +1,115 @@
 table fact_participacion
+	lineageTag: 62894e18-a4d1-4ffb-9e85-6771d9bb1a63
 
 	column eleccion
 		dataType: string
+		isHidden
+		lineageTag: 96c96e63-2aa4-485b-96bd-f1571a572f7e
 		summarizeBy: none
 		sourceColumn: eleccion
-		isHidden
 
 	column cod_indec
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: 9f52e146-9802-4409-8653-765622ad64eb
 		summarizeBy: none
 		sourceColumn: cod_indec
-		isHidden
 
 	column votos_positivos
 		dataType: int64
 		formatString: 0
+		lineageTag: 1ddf5427-11c5-496e-9052-15e4f617309c
 		summarizeBy: none
 		sourceColumn: votos_positivos
 
 	column electores
 		dataType: double
+		lineageTag: 682decbe-5b91-450d-aacd-6997197ee71b
 		summarizeBy: none
 		sourceColumn: electores
 
 	column participacion
 		dataType: double
+		lineageTag: 6f8e54ec-bde0-4b6a-b05b-a9200f34931e
 		summarizeBy: none
 		sourceColumn: participacion
 
 	column ganador
 		dataType: string
+		isHidden
+		lineageTag: a5302397-ecbe-4bdf-93c7-46d138e2e78b
 		summarizeBy: none
 		sourceColumn: ganador
-		isHidden
 
 	column margen
 		dataType: double
+		lineageTag: 087e9571-63a2-4273-80de-e8f9a7075f14
 		summarizeBy: none
 		sourceColumn: margen
 
 	column ganador_nombre
 		dataType: string
+		lineageTag: 80733623-3538-4aa0-934f-624a70e2cef4
 		summarizeBy: none
 		sourceColumn: ganador_nombre
 
 	column pct_peronismo
 		dataType: double
+		lineageTag: 1912b347-5261-4282-a704-71fe64160898
 		summarizeBy: none
 		sourceColumn: pct_peronismo
 
 	column rango_peronismo
 		dataType: string
+		lineageTag: 7d23c1a7-b84d-4b67-b865-0fd0f4b5163c
 		summarizeBy: none
 		sourceColumn: rango_peronismo
 		sortByColumn: orden_rango_peronismo
 
 	column rango_participacion
 		dataType: string
+		lineageTag: 8a8f4ed9-3dd8-4443-8a33-0acd44a4d1db
 		summarizeBy: none
 		sourceColumn: rango_participacion
 		sortByColumn: orden_rango_participacion
 
 	column competencia
 		dataType: string
+		lineageTag: d912083e-e783-4ff8-b5b8-d326802f325d
 		summarizeBy: none
 		sourceColumn: competencia
 		sortByColumn: orden_competencia
 
 	column orden_rango_peronismo
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: caa0034d-e439-48e9-9663-16a44ab37da7
 		summarizeBy: none
 		sourceColumn: orden_rango_peronismo
-		isHidden
 
 	column orden_rango_participacion
 		dataType: double
+		isHidden
+		lineageTag: 1f79e077-6952-4ec4-a298-ed69c681e6d5
 		summarizeBy: none
 		sourceColumn: orden_rango_participacion
-		isHidden
 
 	column orden_competencia
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: a7a30b22-86f0-4df1-b9f8-d31bbf9e8eef
 		summarizeBy: none
 		sourceColumn: orden_competencia
-		isHidden
 
 	column clave
 		dataType: string
+		isHidden
+		lineageTag: 0f3b67cd-4129-484e-b6a0-05d55c69b494
 		summarizeBy: none
 		sourceColumn: clave
-		isHidden
 
 	partition fact_participacion = m
 		mode: import

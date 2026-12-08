@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "secciones_30_hundredPerce",
   "position": {
     "x": 702,
     "y": 252,
     "z": 3000,
-    "width": 888,
     "height": 300,
+    "width": 888,
     "tabOrder": 3000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "secciones.seccion",
-              "nativeQueryRef": "seccion"
+              "nativeQueryRef": "seccion",
+              "active": true
             }
           ]
         },
@@ -84,8 +85,7 @@
             },
             "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": false
+        ]
       }
     },
     "objects": {
