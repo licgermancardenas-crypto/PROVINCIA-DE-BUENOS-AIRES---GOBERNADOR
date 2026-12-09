@@ -22,7 +22,11 @@ export type Resultados = {
 export type Municipio = { n: string; s: number; cu: boolean; b: [number, number, number, number] };
 export type Circuito = { m: string; c: string; cab: string | null; b: [number, number, number, number]; ce?: Record<string, string> };
 export type Territorio = { municipios: Record<string, Municipio>; circuitos: Record<string, Circuito> };
-export type Indicador = { k: string; n: string; f: "n" | "%" };
+export type Indicador = { k: string; n: string; f: "n" | "%" | "x100"; g?: string };
+/** Detalle del censo (p12): edad por quinquenio, rama de los ocupados, tipo de hogar, salud y [mujeres, varones]. */
+export type DetalleCenso = { e: number[]; r: number[]; h: number[]; s: number[]; v: [number, number] };
+export type CensoDetalle = { edades: string[]; ramas: string[]; hogares: string[]; salud: string[];
+  m: Record<string, DetalleCenso>; c: Record<string, DetalleCenso> };
 export type Censo = { indicadores: Indicador[]; c: Record<string, (number | null)[]>; m: Record<string, (number | null)[]> };
 export type CensoRadio = { r: Record<string, (number | null)[]>; cir: Record<string, string> };
 export type Intendencia = {

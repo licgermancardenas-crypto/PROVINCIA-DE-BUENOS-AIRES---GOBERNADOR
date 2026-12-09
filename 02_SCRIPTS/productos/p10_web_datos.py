@@ -13,7 +13,8 @@ Salidas en 10_PRODUCTOS/web/public/data/:
                          [electores, votantes, votos espacio 1, ..., votos espacio n]
                        en el orden de `espacios` de elecciones.json.
 - territorio.json      municipios y circuitos: nombre, sección, conurbano, encuadre (bbox).
-- censo.json           indicadores del Censo 2022 por circuito y municipio.
+- censo.json           indicadores del Censo 2022 por circuito y municipio (con los de p12: edad, rama, hogar).
+                       `--solo-censo` rehace sólo censo.json y censo_radio.json.
 - censo_radio.json     los mismos indicadores por radio censal (23.880 radios) y el circuito de cada radio.
 - intendencias.json    intendente en ejercicio, fuerza, situación y escenario 2027 por municipio, leídos del
                        warehouse del proyecto Intendencias (E:\INTENDENTES 2027 PBA, sólo lectura).
@@ -199,56 +200,83 @@ def territorio(part, circ):
                                                     separators=(",", ":")), encoding="utf-8")
 
 
-INDICADORES = [  # clave, nombre, numerador, denominador, formato
-    ("pob", "Población 2022", "pob", None, "n"),
-    ("nbi", "Hogares con NBI", "hog_nbi", "hogares", "%"),
-    ("univ", "Universitario completo (25+)", "mni_univ_completo", "mni_validos", "%"),
-    ("sec_inc", "Hasta secundario incompleto", "mni_hasta_sec_incompleto", "mni_validos", "%"),
-    ("sin_os", "Sin obra social ni prepaga", "salud_sin_obra_social", "salud_total", "%"),
-    ("desoc", "Desocupación", "act_desocupados", ["act_ocupados", "act_desocupados"], "%"),
-    ("jov", "Población 18-29", "e18_29", "pob", "%"),
-    ("may", "Población 65+", "e65_mas", "pob", "%"),
-    ("agua", "Hogares con agua de red", "hog_agua_red", "hog_agua_total", "%"),
-    ("migr", "Nacidos en otro país", "nac_otro_pais", "nac_total", "%"),
-    ("cloaca", "Hogares con cloaca", "hog_cloaca", "hog_desague_total", "%"),
-    ("gas", "Hogares con gas de red", "hog_gas_red", "hog_comb_total", "%"),
-    ("inet", "Hogares con internet", "hog_internet", "hog_inet_total", "%"),
-    ("alq", "Hogares que alquilan", "hog_alquila", "hog_ten_total", "%"),
-    ("hacin", "Hacinamiento (más de 2 por cuarto)", "hog_hacin_mas2", "hog_hacin_total", "%"),
-    ("ipmh", "Hogares con alguna privación (IPMH)", "hog_ipmh_alguna", "hog_ipmh_total", "%"),
-    ("cprop", "Trabajadores por cuenta propia", "cat_cuenta_propia", "cat_total", "%"),
+E = lambda *i: [f"edad_{x:02d}" for x in i]  # noqa: E731  quinquenios de p12 (0 = 0-4 … 16 = 80+)
+EDAD_TOT = E(*range(17))
+INDICADORES = [  # clave, nombre, numerador(es), denominador(es), formato, grupo
+    ("pob", "Población 2022", "pob", None, "n", "Población y edad"),
+    ("muj", "Mujeres", "mujeres_d", ["mujeres_d", "varones_d"], "%", "Población y edad"),
+    ("ninos", "Niñas y niños 0-14", E(0, 1, 2), EDAD_TOT, "%", "Población y edad"),
+    ("e15_24", "Jóvenes 15-24", E(3, 4), EDAD_TOT, "%", "Población y edad"),
+    ("jov", "Población 18-29", "e18_29", "pob", "%", "Población y edad"),
+    ("e25_39", "Adultos 25-39", E(5, 6, 7), EDAD_TOT, "%", "Población y edad"),
+    ("e40_64", "Adultos 40-64", E(8, 9, 10, 11, 12), EDAD_TOT, "%", "Población y edad"),
+    ("may", "Población 65+", "e65_mas", "pob", "%", "Población y edad"),
+    ("e80", "Población 80+", E(16), EDAD_TOT, "%", "Población y edad"),
+    ("envej", "Envejecimiento (65+ cada 100 de 0-14)", E(13, 14, 15, 16), E(0, 1, 2), "x100", "Población y edad"),
+    ("migr", "Nacidos en otro país", "nac_otro_pais", "nac_total", "%", "Población y edad"),
+    ("univ", "Universitario completo (25+)", "mni_univ_completo", "mni_validos", "%", "Educación y salud"),
+    ("sec_inc", "Hasta secundario incompleto", "mni_hasta_sec_incompleto", "mni_validos", "%", "Educación y salud"),
+    ("sin_os", "Sin obra social ni prepaga", "salud_sin_obra_social", "salud_total", "%", "Educación y salud"),
+    ("plan", "Sólo plan estatal de salud", "salud_01", ["salud_00", "salud_01", "salud_02"], "%", "Educación y salud"),
+    ("desoc", "Desocupación", "act_desocupados", ["act_ocupados", "act_desocupados"], "%", "Trabajo"),
+    ("cprop", "Trabajadores por cuenta propia", "cat_cuenta_propia", "cat_total", "%", "Trabajo"),
+    ("r_ind", "Ocupados en la industria", "rama_01", [f"rama_{i:02d}" for i in range(13)], "%", "Trabajo"),
+    ("r_com", "Ocupados en el comercio", "rama_04", [f"rama_{i:02d}" for i in range(13)], "%", "Trabajo"),
+    ("r_cons", "Ocupados en la construcción", "rama_03", [f"rama_{i:02d}" for i in range(13)], "%", "Trabajo"),
+    ("r_pub", "Ocupados en la administración pública", "rama_08", [f"rama_{i:02d}" for i in range(13)], "%", "Trabajo"),
+    ("r_agro", "Ocupados en el agro", "rama_00", [f"rama_{i:02d}" for i in range(13)], "%", "Trabajo"),
+    ("r_dom", "Ocupados en servicio doméstico", "rama_11", [f"rama_{i:02d}" for i in range(13)], "%", "Trabajo"),
+    ("nbi", "Hogares con NBI", "hog_nbi", "hogares", "%", "Hogares y vivienda"),
+    ("ipmh", "Hogares con alguna privación (IPMH)", "hog_ipmh_alguna", "hog_ipmh_total", "%", "Hogares y vivienda"),
+    ("hacin", "Hacinamiento (más de 2 por cuarto)", "hog_hacin_mas2", "hog_hacin_total", "%", "Hogares y vivienda"),
+    ("unip", "Hogares unipersonales", "hog_00", [f"hog_{i:02d}" for i in range(5)], "%", "Hogares y vivienda"),
+    ("monop", "Hogares monoparentales", "hog_03", [f"hog_{i:02d}" for i in range(5)], "%", "Hogares y vivienda"),
+    ("alq", "Hogares que alquilan", "hog_alquila", "hog_ten_total", "%", "Hogares y vivienda"),
+    ("agua", "Hogares con agua de red", "hog_agua_red", "hog_agua_total", "%", "Servicios"),
+    ("cloaca", "Hogares con cloaca", "hog_cloaca", "hog_desague_total", "%", "Servicios"),
+    ("gas", "Hogares con gas de red", "hog_gas_red", "hog_comb_total", "%", "Servicios"),
+    ("inet", "Hogares con internet", "hog_internet", "hog_inet_total", "%", "Servicios"),
 ]
+COLS = lambda x: [] if x is None else ([x] if isinstance(x, str) else list(x))  # noqa: E731
 
 
 def censo():
+    det = pd.read_parquet(PROC / "censo2022_detalle_radio.parquet").set_index("codigo")  # de p12
+    rc = pd.read_csv(PROC / "radio_circuito_2022.csv", dtype={"codigo": str, "circuito": str, "cod_indec": str})
+    x = rc.merge(det, left_on="codigo", right_index=True)
+    x[det.columns] = x[det.columns].mul(x.peso, axis=0)
+    det_c = x.assign(k=x.cod_indec + "_" + x.circuito).groupby("k")[list(det.columns)].sum()
+
     c = pd.read_csv(PROC / "censo2022_circuito.csv", dtype={"circuito": str, "cod_indec": str})
     c["k"] = c.cod_indec + "_" + c.circuito
-    cols = sorted({x for _, _, n, d, _ in INDICADORES for x in ([n] + (d if isinstance(d, list) else [d] if d else []))})
+    c = c.set_index("k").join(det_c)
+    cols = sorted({x for i in INDICADORES for x in COLS(i[2]) + COLS(i[3])})
     m = c.groupby("cod_indec")[cols].sum()
 
     def calc(df):
         out = {}
-        for k, _, n, d, _ in INDICADORES:
+        for k, _, n, d, f, _ in INDICADORES:
+            num = df[COLS(n)].sum(axis=1)
             if d is None:
-                out[k] = df[n].round(0)
+                out[k] = num.round(0)
             else:
-                den = df[d].sum(axis=1) if isinstance(d, list) else df[d]
-                out[k] = (df[n] / den.replace(0, np.nan) * 100).round(1)
+                den = df[COLS(d)].sum(axis=1)
+                out[k] = (num / den.replace(0, np.nan) * 100).round(1 if f == "%" else 0)
         return pd.DataFrame(out)
 
-    ci, mu = calc(c.set_index("k")), calc(m)
-    a = lambda t: {k: [None if pd.isna(x) else float(x) for x in v] for k, v in zip(t.index, t.values)}
+    ci, mu = calc(c), calc(m)
+    a = lambda t: {k: [None if pd.isna(x) else float(x) for x in v] for k, v in zip(t.index, t.values)}  # noqa: E731
     (OUT / "censo.json").write_text(json.dumps(
-        {"indicadores": [{"k": k, "n": n, "f": f} for k, n, _, _, f in INDICADORES], "c": a(ci), "m": a(mu)},
+        {"indicadores": [{"k": k, "n": n, "f": f, "g": g} for k, n, _, _, f, g in INDICADORES], "c": a(ci), "m": a(mu)},
         ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     # por radio censal: los indicadores y el circuito al que pertenece (el de mayor peso)
-    r = pd.read_csv(PROC / "censo2022_radio.csv", dtype={"codigo": str}).set_index("codigo")
-    rc = pd.read_csv(PROC / "radio_circuito_2022.csv", dtype={"codigo": str, "circuito": str, "cod_indec": str})
+    r = pd.read_csv(PROC / "censo2022_radio.csv", dtype={"codigo": str}).set_index("codigo").join(det)
     rc = rc.sort_values("peso", ascending=False).drop_duplicates("codigo")
     cir = dict(zip(rc.codigo, rc.cod_indec + "_" + rc.circuito))
     (OUT / "censo_radio.json").write_text(json.dumps({"r": a(calc(r)), "cir": cir}, separators=(",", ":")),
                                           encoding="utf-8")
+    print(f"  censo: {len(INDICADORES)} indicadores · {len(ci)} circuitos · {len(mu)} municipios · {len(r)} radios")
 
 
 # ------------------------------------------------------------------ teselas
@@ -420,4 +448,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    import sys
+    if "--solo-censo" in sys.argv:  # sólo censo.json y censo_radio.json (las teselas tardan ~30 min)
+        censo()
+    else:
+        main()

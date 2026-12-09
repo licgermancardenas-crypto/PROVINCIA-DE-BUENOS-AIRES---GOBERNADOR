@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   anterior, cargar, cargarResultados, clase, cortes, fmtD, fmtN, fmtP, leer, margenBloques, mezclar, rampa, simular, sumar, ventana,
   NIVELES, RAMPA_DIVERGENTE, RAMPA_VIOLETA, SECCIONES, type Ajuste,
-  type Catalogo, type Censo, type CensoRadio, type Eleccion, type Fila, type Intendencias, type Lectura, type Nivel,
+  type Catalogo, type Censo, type CensoDetalle, type CensoRadio, type DetalleCenso, type Eleccion, type Fila, type Intendencias, type Lectura, type Nivel,
   type Resultados, type Territorio,
 } from "@/lib/atlas";
 import type { Plataforma, PerfilMun } from "@/lib/plataforma";
@@ -49,11 +49,16 @@ export default function Atlas() {
   const [ant, setAnt] = useState<{ id: string; r: Resultados } | null>(null);
   const [modo, setModo] = useState<Modo>("ganador");
   const [espacio, setEspacio] = useState(0);
-  const [indicador, setIndicador] = useState(1);
+  const [indK, setIndK] = useState("nbi");
+  const indicador = Math.max(0, censo?.indicadores.findIndex((x) => x.k === indK) ?? 0);
+  const [detalle, setDetalle] = useState<CensoDetalle | null>(null);
+  const [detalleRadio, setDetalleRadio] = useState<Record<string, DetalleCenso> | null>(null);
   const [nivelSel, setNivelSel] = useState<NivelSel>("auto");
   const [zoom, setZoom] = useState(6);
   const [fondo, setFondo] = useState<Fondo>("calles");
   const [escuelas, setEscuelas] = useState(false);
+  const [tresD, setTresD] = useState(false);
+  const [limites, setLimites] = useState(false);
   const [hover, setHover] = useState<Hover>(null);
   const [sel, setSel] = useState<{ nivel: Nivel; k: string } | null>(null);
   const [encuadre, setEncuadre] = useState<{ b: [number, number, number, number]; t: number } | null>(null);
@@ -86,7 +91,7 @@ export default function Atlas() {
     const hayCirc = !!eleccion?.circuito;
     if (modo === "intendencias" || modo === "pronostico") return "m";
     if (modo === "censo") {
-      const n: Nivel = nivelSel === "auto" ? (zoom >= 11.8 ? "r" : zoom >= 9.3 ? "c" : "m") : nivelSel;
+      const n: Nivel = nivelSel === "auto" ? (zoom >= 11 ? "r" : zoom >= 9.3 ? "c" : "m") : nivelSel;
       return n === "s" ? "m" : n;
     }
     let n: Nivel = nivelSel === "auto" ? (zoom >= 9.3 && hayCirc ? "c" : "m") : nivelSel;
@@ -100,6 +105,15 @@ export default function Atlas() {
   useEffect(() => {
     if (pideRadios) cargar<CensoRadio>("censo_radio.json").then(setCensoRadio);
   }, [pideRadios]);
+  // el perfil del censo (edad, rama, hogar) se baja al elegir un territorio; el de radios, al elegir un radio
+  const pideDetalle = !!sel && sel.nivel !== "s";
+  const pideDetalleRadio = sel?.nivel === "r";
+  useEffect(() => {
+    if (pideDetalle) cargar<CensoDetalle>("censo_detalle.json").then(setDetalle);
+  }, [pideDetalle]);
+  useEffect(() => {
+    if (pideDetalleRadio) cargar<{ r: Record<string, DetalleCenso> }>("censo_detalle_radio.json").then((d) => setDetalleRadio(d.r));
+  }, [pideDetalleRadio]);
 
   // ------------------------------------------------------------ colores y leyenda
   const { colores, leyenda } = useMemo((): { colores: Record<string, string>; leyenda: Leyenda | null } => {
@@ -291,7 +305,7 @@ export default function Atlas() {
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-[#E9E6F0] text-[#1D1631]">
-      <Mapa fondo={fondo} nivel={nivel} colores={colores} seleccion={sel} escuelas={escuelas} encuadre={encuadre}
+      <Mapa fondo={fondo} nivel={nivel} colores={colores} seleccion={sel} escuelas={escuelas} tresD={tresD} limites={limites} encuadre={encuadre}
         onHover={setHover} onClick={elegir} onZoom={setZoom} />
 
       {/* encabezado */}
@@ -368,9 +382,13 @@ export default function Atlas() {
               nombre={(k) => terr?.municipios[k]?.n ?? k} onElegir={(k) => elegir("m", k)} />
           )}
           {modo === "censo" && censo && (
-            <select value={indicador} onChange={(e) => setIndicador(+e.target.value)}
+            <select value={indK} onChange={(e) => setIndK(e.target.value)}
               className="mt-2 w-full rounded-lg border border-[#E4DFEE] bg-white px-3 py-2 text-sm outline-none focus:border-[#5B3F99]">
-              {censo.indicadores.map((x, i) => <option key={x.k} value={i}>{x.n}</option>)}
+              {[...new Set(censo.indicadores.map((x) => x.g ?? ""))].map((g) => (
+                <optgroup key={g} label={g}>
+                  {censo.indicadores.filter((x) => (x.g ?? "") === g).map((x) => <option key={x.k} value={x.k}>{x.n}</option>)}
+                </optgroup>
+              ))}
             </select>
           )}
         </Bloque>
@@ -383,7 +401,7 @@ export default function Atlas() {
             ))}
           </div>
           {nivelSel === "auto" && modo !== "intendencias" && modo !== "pronostico" && <p className="mt-1.5 text-[11px] text-[#6B6480]">
-            {modo === "censo" ? "Acercate: municipios → 1.146 circuitos → 23.880 radios censales (zoom 12)."
+            {modo === "censo" ? "Acercate: municipios → 1.146 circuitos → 23.880 radios censales (desde zoom 11)."
               : `Acercate para pasar de municipios a los ${eleccion?.circuito ? "1.146 circuitos" : "circuitos (no disponible en esta elección)"}.`}</p>}
           {(modo === "intendencias" || modo === "pronostico") && <p className="mt-1.5 text-[11px] text-[#6B6480]">Esta vista es por municipio.</p>}
         </Bloque>
@@ -400,6 +418,14 @@ export default function Atlas() {
           <label className="mt-2 flex cursor-pointer items-center gap-2 text-sm">
             <input type="checkbox" checked={escuelas} onChange={(e) => setEscuelas(e.target.checked)} className="accent-[#5B3F99]" />
             Escuelas (19.852 establecimientos, desde zoom 10)
+          </label>
+          <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-sm">
+            <input type="checkbox" checked={limites} onChange={(e) => setLimites(e.target.checked)} className="accent-[#5B3F99]" />
+            Límites de circuitos y radios censales
+          </label>
+          <label className="mt-1.5 flex cursor-pointer items-center gap-2 text-sm">
+            <input type="checkbox" checked={tresD} onChange={(e) => setTresD(e.target.checked)} className="accent-[#5B3F99]" />
+            Vista 3D con edificios (acercate a zoom 15)
           </label>
         </Bloque>
         <p className="mt-auto text-[10.5px] leading-snug text-[#6B6480]">
@@ -421,6 +447,7 @@ export default function Atlas() {
             eleccion={eleccion} previa={previa} l={sel?.nivel === "r" ? null : lecturaSel} ant={lecturaAnt} cat={cat}
             comp={lecturaSelComp && lecturaAnt ? { ahora: lecturaSelComp, antes: lecturaAnt } : null}
             censo={censo} censoRadio={censoRadio} sel={sel} onCerrar={sel ? () => setSel(null) : undefined}
+            detalle={detalle} det={!sel || sel.nivel === "s" ? null : sel.nivel === "r" ? detalleRadio?.[sel.k] ?? null : detalle?.[sel.nivel][sel.k] ?? null}
             intendencia={sel?.nivel === "m" ? intend?.m[sel.k] : undefined}
             plataforma={sel?.nivel === "m" ? plat?.m[sel.k] : undefined}
             onMunicipio={sel?.nivel === "c" && terr ? () => elegir("m", terr.circuitos[sel.k].m)
@@ -500,6 +527,7 @@ function Ficha(p: {
   titulo: string; sub: string; eleccion?: Eleccion; previa?: Eleccion; l: Lectura | null; ant: Lectura | null;
   comp: { ahora: Lectura; antes: Lectura } | null;
   cat: Catalogo; censo: Censo | null; censoRadio: CensoRadio | null; sel: { nivel: Nivel; k: string } | null;
+  detalle: CensoDetalle | null; det: DetalleCenso | null;
   intendencia?: Intendencias["m"][string]; plataforma?: PerfilMun; onCerrar?: () => void; onMunicipio?: () => void; textoSubir: string;
 }) {
   const E = p.cat.espacios;
@@ -566,16 +594,97 @@ function Ficha(p: {
       {fila && p.censo && (
         <div className="mt-6 border-t border-[#E4DFEE] pt-4">
           <div className="mb-2 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#6B6480]">Censo 2022</div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-2">
-            {p.censo.indicadores.map((ind, i) => (
-              <div key={ind.k} className="flex items-baseline justify-between gap-2 border-b border-dashed border-[#E4DFEE] pb-1 text-[12px]">
-                <span className="text-[#6B6480]">{ind.n}</span>
-                <span className="font-semibold tabular-nums">{fila[i] == null ? "—" : ind.f === "%" ? fmtP(fila[i]!) : fmtN(fila[i]!)}</span>
+          {p.detalle && p.det && <PerfilCenso d={p.detalle} x={p.det} />}
+          {[...new Set(p.censo.indicadores.map((x) => x.g ?? ""))].map((g) => (
+            <div key={g} className="mt-3">
+              {g && <div className="mb-1 text-[11px] font-semibold text-[#1D1631]">{g}</div>}
+              <div className="grid grid-cols-2 gap-x-4 gap-y-1.5">
+                {p.censo!.indicadores.map((ind, i) => (ind.g ?? "") !== g ? null : (
+                  <div key={ind.k} className="flex items-baseline justify-between gap-2 border-b border-dashed border-[#E4DFEE] pb-1 text-[12px]">
+                    <span className="text-[#6B6480]">{ind.n}</span>
+                    <span className="font-semibold tabular-nums">{fila[i] == null ? "—" : ind.f === "%" ? fmtP(fila[i]!) : fmtN(fila[i]!)}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const pct = (v: number, t: number) => (t > 0 ? (100 * v) / t : 0);
+
+function Apilada({ v, t, nombres, col }: { v: number[]; t: number; nombres: string[]; col: string[] }) {
+  return (
+  <>
+    <div className="flex h-2.5 overflow-hidden rounded-full">
+      {v.map((n, i) => <div key={i} style={{ width: `${pct(n, t)}%`, background: col[i] }} title={`${nombres[i]}: ${fmtP(pct(n, t))}`} />)}
+    </div>
+    <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-[11px] text-[#6B6480]">
+      {v.map((n, i) => <span key={i}><span className="mr-1 inline-block size-2 rounded-full" style={{ background: col[i] }} />{nombres[i]} {fmtP(pct(n, t))}</span>)}
+    </div>
+  </>
+);
+}
+
+/** Perfil del censo: estructura por edad (quinquenios), mujeres/varones, rama de los ocupados, hogares y salud. */
+function PerfilCenso({ d, x }: { d: CensoDetalle; x: DetalleCenso }) {
+  const tot = x.e.reduce((a, b) => a + b, 0);
+  if (!tot) return null;
+  const pe = x.e.map((v) => pct(v, tot));
+  const max = Math.max(...pe);
+  const ocup = x.r.reduce((a, b) => a + b, 0);
+  const ramas = x.r.map((v, i) => [pct(v, ocup), i] as const).sort((a, b) => b[0] - a[0]);
+  const hog = x.h.reduce((a, b) => a + b, 0);
+  const sal = x.s.reduce((a, b) => a + b, 0);
+  const COL_H = ["#5B3F99", "#8B74C7", "#2D7FF9", "#E8A33D", "#9A93AD"];
+  const COL_S = ["#2D7FF9", "#E8A33D", "#D64545"];
+  return (
+    <div className="space-y-4">
+      <div>
+        <div className="mb-1 flex items-baseline justify-between text-[11px]">
+          <span className="font-semibold text-[#1D1631]">Estructura por edad</span>
+          <span className="text-[#6B6480]">{fmtN(tot)} personas</span>
+        </div>
+        <div className="space-y-[2px]">
+          {[...pe.keys()].reverse().map((i) => (
+            <div key={i} className="flex items-center gap-2 text-[10.5px] tabular-nums">
+              <span className="w-9 shrink-0 text-right text-[#6B6480]">{d.edades[i]}</span>
+              <div className="h-2 flex-1 rounded-sm bg-[#F4F1F9]">
+                <div className="h-2 rounded-sm" style={{ width: `${(100 * pe[i]) / max}%`, background: i < 3 ? "#8B74C7" : i < 13 ? "#5B3F99" : "#E8A33D" }} />
+              </div>
+              <span className="w-9 shrink-0 text-right">{fmtP(pe[i])}</span>
+            </div>
+          ))}
+        </div>
+        <div className="mt-1.5 text-[11px] text-[#6B6480]">
+          <span className="mr-1 inline-block size-2 rounded-full bg-[#8B74C7]" />0-14
+          <span className="ml-3 mr-1 inline-block size-2 rounded-full bg-[#5B3F99]" />15-64
+          <span className="ml-3 mr-1 inline-block size-2 rounded-full bg-[#E8A33D]" />65+
+          <span className="ml-3">· Mujeres {fmtP(pct(x.v[0], x.v[0] + x.v[1]))} · Varones {fmtP(pct(x.v[1], x.v[0] + x.v[1]))}</span>
+        </div>
+      </div>
+      {ocup > 0 && (
+        <div>
+          <div className="mb-1 flex items-baseline justify-between text-[11px]">
+            <span className="font-semibold text-[#1D1631]">¿En qué trabajan? (ocupados por rama)</span>
+            <span className="text-[#6B6480]">{fmtN(ocup)}</span>
+          </div>
+          <div className="space-y-[3px]">
+            {ramas.slice(0, 8).map(([v, i]) => (
+              <div key={i} className="flex items-center gap-2 text-[10.5px] tabular-nums">
+                <span className="w-[132px] shrink-0 truncate text-[#6B6480]" title={d.ramas[i]}>{d.ramas[i]}</span>
+                <div className="h-2 flex-1 rounded-sm bg-[#F4F1F9]"><div className="h-2 rounded-sm bg-[#2D7FF9]" style={{ width: `${(100 * v) / ramas[0][0]}%` }} /></div>
+                <span className="w-9 shrink-0 text-right">{fmtP(v)}</span>
               </div>
             ))}
           </div>
         </div>
       )}
+      {hog > 0 && <div><div className="mb-1 text-[11px] font-semibold text-[#1D1631]">Tipo de hogar</div><Apilada v={x.h} t={hog} nombres={d.hogares} col={COL_H} /></div>}
+      {sal > 0 && <div><div className="mb-1 text-[11px] font-semibold text-[#1D1631]">Cobertura de salud</div><Apilada v={x.s} t={sal} nombres={d.salud} col={COL_S} /></div>}
     </div>
   );
 }

@@ -25,6 +25,8 @@ type Props = {
   colores: Record<string, string>; // clave del territorio -> color, para el nivel activo
   seleccion: { nivel: Nivel; k: string } | null;
   escuelas: boolean;
+  tresD: boolean;     // inclina el mapa y levanta los edificios (desde zoom 14)
+  limites: boolean;   // límites de circuitos y radios censales siempre a la vista
   encuadre: { b: [number, number, number, number]; t: number } | null;
   onHover: (h: Hover) => void;
   onClick: (nivel: Nivel, k: string) => void;
@@ -93,9 +95,17 @@ export default function Mapa(p: Props) {
       m.setLayoutProperty(FILL[n], "visibility", vis);
       m.setLayoutProperty(`h-${FILL[n]}`, "visibility", vis);
     });
-    m.setLayoutProperty("l-circ", "visibility", p.nivel === "c" || p.nivel === "r" ? "visible" : "none");
-    m.setLayoutProperty("l-radio", "visibility", p.nivel === "r" ? "visible" : "none");
-  }, [p.nivel, listo]);
+    m.setLayoutProperty("l-circ", "visibility", p.limites || p.nivel === "c" || p.nivel === "r" ? "visible" : "none");
+    m.setLayoutProperty("l-radio", "visibility", p.limites || p.nivel === "r" ? "visible" : "none");
+  }, [p.nivel, p.limites, listo]);
+
+  // ------------------------------------------------------------ 3D: inclinación y edificios
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || !listo) return;
+    if (m.getLayer("building-3d")) m.setLayoutProperty("building-3d", "visibility", p.tresD || p.fondo !== "satelite" ? "visible" : "none");
+    m.easeTo({ pitch: p.tresD ? 60 : 0, bearing: p.tresD ? m.getBearing() || -17 : 0, duration: 900 });
+  }, [p.tresD, listo, p.fondo]);
 
   // ------------------------------------------------------------ colores (feature-state)
   useEffect(() => {
@@ -174,7 +184,7 @@ function armarEstilo(base: maplibregl.StyleSpecification, fondo: Fondo): maplibr
       attribution: "Imágenes © Esri, Maxar, Earthstar Geographics",
     };
     // híbrido: la imagen abajo, calles y nombres arriba, sin rellenos del mapa base
-    e.layers = e.layers.filter((l) => l.type !== "fill" && l.type !== "fill-extrusion" && l.type !== "background" && l.type !== "raster" && l.type !== "hillshade");
+    e.layers = e.layers.filter((l) => l.type !== "fill" && (l.type !== "fill-extrusion" || l.id === "building-3d") && l.type !== "background" && l.type !== "raster" && l.type !== "hillshade");
     e.layers.unshift({ id: "sat", type: "raster", source: "sat", paint: { "raster-saturation": -0.15, "raster-contrast": 0.05 } });
   }
   // los resultados van debajo de calles y nombres: se lee el territorio real encima del dato

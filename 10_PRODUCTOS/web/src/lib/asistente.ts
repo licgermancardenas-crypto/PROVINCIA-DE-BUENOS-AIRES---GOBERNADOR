@@ -3,7 +3,7 @@
 import "server-only";
 import { betaZodTool } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { z } from "zod";
-import { BLOQUES, leer, sumar, SECCIONES, type Catalogo, type Censo, type Intendencias, type Resultados, type Territorio } from "./atlas";
+import { BLOQUES, leer, sumar, SECCIONES, type Catalogo, type Censo, type CensoDetalle, type Intendencias, type Resultados, type Territorio } from "./atlas";
 import type { Plataforma, Sala } from "./plataforma";
 
 const cache = new Map<string, Promise<unknown>>();
@@ -127,12 +127,19 @@ export function herramientas(origen: string, sala: Sala | null) {
       run: async ({ municipio }) => {
         const c = await codigo(municipio);
         if (!c) return JSON.stringify({ error: `No encontré "${municipio}"` });
-        const [I, P, Cs] = await Promise.all([traer<Intendencias>(origen, "intendencias.json"), traer<Plataforma>(origen, "plataforma.json"), traer<Censo>(origen, "censo.json")]);
+        const [I, P, Cs, D] = await Promise.all([traer<Intendencias>(origen, "intendencias.json"), traer<Plataforma>(origen, "plataforma.json"), traer<Censo>(origen, "censo.json"), traer<CensoDetalle>(origen, "censo_detalle.json")]);
         const x = P.m[c.cod] ?? {};
         const censo = Object.fromEntries(Cs.indicadores.map((ind, j) => [ind.n, Cs.m[c.cod]?.[j] ?? null]));
+        const dm = D.m[c.cod];
+        const reparto = (nombres: string[], v: number[] = []) => {
+          const t = v.reduce((a, b) => a + b, 0) || 1;
+          return Object.fromEntries(nombres.map((n, i) => [n, Math.round((1000 * (v[i] ?? 0)) / t) / 10]));
+        };
+        const perfil_censo = dm ? { edad_pct: reparto(D.edades, dm.e), ocupados_por_rama_pct: reparto(D.ramas, dm.r),
+          tipo_de_hogar_pct: reparto(D.hogares, dm.h), cobertura_salud_pct: reparto(D.salud, dm.s) } : null;
         const extra = sala?.m[c.cod];
         return JSON.stringify({ municipio: c.n, intendencia: I.m[c.cod], perfil: x.perfil, poder: x.poder, concejo_2025: x.concejo25,
-          intendente_2023: x.r23, pronostico_2027: x.motor, censo_2022: censo, ...(extra ? { privado_oportunidad: extra } : {}) });
+          intendente_2023: x.r23, pronostico_2027: x.motor, censo_2022: censo, perfil_censo_2022: perfil_censo, ...(extra ? { privado_oportunidad: extra } : {}) });
       },
     }),
     betaZodTool({
