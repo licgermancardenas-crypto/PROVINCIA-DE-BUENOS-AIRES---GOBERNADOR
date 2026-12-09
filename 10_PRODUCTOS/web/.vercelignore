@@ -1,0 +1,5 @@
+# Se usa en lugar de .gitignore al desplegar con la CLI: /privado SÍ se sube (lo lee sólo el servidor).
+node_modules
+.next
+.env*
+!.env.example
