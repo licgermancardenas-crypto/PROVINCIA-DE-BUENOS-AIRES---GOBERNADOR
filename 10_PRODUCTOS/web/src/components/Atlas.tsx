@@ -308,7 +308,7 @@ export default function Atlas() {
             className={`rounded-2xl px-4 py-3 text-sm font-semibold shadow-xl transition ${chat ? "bg-[#E0A526] text-[#1D1631]" : "bg-[#1D1631]/95 text-white hover:bg-[#2A2147]"}`}>
             ✦ Preguntale al Atlas
           </button>
-          <Link href="/sala" className="rounded-2xl bg-white/95 px-4 py-3 text-sm font-medium text-[#1D1631] shadow-xl hover:bg-white max-md:hidden">Sala privada</Link>
+          <Link href="/sala" className="rounded-2xl bg-white/95 px-4 py-3 text-sm font-medium text-[#1D1631] shadow-xl hover:bg-white max-md:hidden">Sala de situación</Link>
           <Buscador terr={terr} onElegir={elegir} />
         </div>
       </header>

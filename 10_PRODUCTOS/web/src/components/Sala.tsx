@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { Sala as Datos } from "@/lib/plataforma";
 import Asistente from "./Asistente";
 
@@ -10,37 +10,15 @@ const norm = (s: unknown) => String(s ?? "").normalize("NFD").replace(/[\u0300-\
 
 export default function Sala() {
   const [datos, setDatos] = useState<Datos | null>(null);
-  const [estado, setEstado] = useState<"cargando" | "login" | "listo">("cargando");
-  const [clave, setClave] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
   const [vista, setVista] = useState<Vista>("prospectos");
   const [q, setQ] = useState("");
   const [prioridad, setPrioridad] = useState("");
   const [chat, setChat] = useState(false);
 
-  const cargar = useCallback(async () => {
-    const r = await fetch("/api/sala/datos", { cache: "no-store" });
-    if (r.ok) { setDatos(await r.json()); setEstado("listo"); } else setEstado("login");
-  }, []);
   useEffect(() => {
-    let vivo = true;
-    fetch("/api/sala/datos", { cache: "no-store" }).then(async (r) => {
-      if (!vivo) return;
-      if (r.ok) { setDatos(await r.json()); setEstado("listo"); } else setEstado("login");
-    });
-    return () => { vivo = false; };
+    fetch("/api/sala/datos").then((r) => (r.ok ? r.json() : Promise.reject())).then(setDatos).catch(() => setError(true));
   }, []);
-
-  async function entrar(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    const r = await fetch("/api/sala/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ clave }) });
-    if (r.ok) { setClave(""); cargar(); } else setError((await r.json().catch(() => ({}))).error ?? "No se pudo entrar");
-  }
-  async function salir() {
-    await fetch("/api/sala/salir", { method: "POST" });
-    setDatos(null); setEstado("login");
-  }
 
   const prospectos = useMemo(() => (datos?.prospectos ?? []).filter((r) =>
     (!q || norm(Object.values(r).join(" ")).includes(norm(q))) && (!prioridad || r.Prioridad === prioridad)), [datos, q, prioridad]);
@@ -48,28 +26,13 @@ export default function Sala() {
   const oport = useMemo(() => Object.entries(datos?.m ?? {}).map(([k, v]) => ({ k, mun: datos?.prospectos.find((p) => p.cod === k)?.Municipio ?? k, ...v }))
     .filter((r) => !q || norm(`${r.mun} ${r.lectura} ${r.opositores}`).includes(norm(q))).sort((a, b) => (b.score ?? 0) - (a.score ?? 0)), [datos, q]);
 
-  if (estado === "cargando") return <div className="grid min-h-screen place-items-center bg-[#1D1631] text-white/70">Cargando…</div>;
-
-  if (estado === "login") return (
-    <div className="grid min-h-screen place-items-center bg-[#1D1631] p-4">
-      <form onSubmit={entrar} className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl">
-        <div className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#5B3F99]">Atlas PBA</div>
-        <h1 className="mt-1 text-xl font-semibold">Sala privada</h1>
-        <p className="mt-1 text-[13px] text-[#6B6480]">Prospectos, seguimiento de contactos y noticias por municipio. Acceso con contraseña.</p>
-        <input type="password" autoComplete="current-password" value={clave} onChange={(e) => setClave(e.target.value)} placeholder="Contraseña"
-          className="mt-4 w-full rounded-xl border border-[#E4DFEE] px-3 py-2.5 text-sm outline-none focus:border-[#5B3F99]" />
-        {error && <p className="mt-2 text-[12.5px] text-rose-700">{error}</p>}
-        <button className="mt-4 w-full rounded-xl bg-[#1D1631] py-2.5 text-sm font-semibold text-white">Entrar</button>
-        <Link href="/" className="mt-3 block text-center text-[12px] text-[#5B3F99] hover:underline">← Volver al mapa</Link>
-      </form>
-    </div>
-  );
+  if (!datos) return <div className="grid min-h-screen place-items-center bg-[#1D1631] text-white/70">{error ? "No se pudieron cargar los datos." : "Cargando…"}</div>;
 
   const prioridades = [...new Set((datos?.prospectos ?? []).map((r) => String(r.Prioridad ?? "")).filter(Boolean))];
   return (
     <div className="min-h-screen bg-[#F4F1F9] text-[#1D1631]">
       <header className="sticky top-0 z-10 flex flex-wrap items-center gap-3 bg-[#1D1631] px-5 py-3 text-white">
-        <Link href="/" className="text-[15px] font-semibold">Atlas PBA <span className="font-normal text-white/60">· Sala privada</span></Link>
+        <Link href="/" className="text-[15px] font-semibold">Atlas PBA <span className="font-normal text-white/60">· Sala de situación</span></Link>
         <div className="ml-4 flex gap-1 rounded-lg bg-white/10 p-1">
           {([["prospectos", `Prospectos (${datos?.prospectos.length})`], ["noticias", `Noticias (${datos?.noticias.length})`], ["oportunidad", "Oportunidades"]] as [Vista, string][]).map(([v, t]) => (
             <button key={v} onClick={() => setVista(v)} className={`rounded-md px-3 py-1 text-[13px] ${vista === v ? "bg-white text-[#1D1631]" : "text-white/80 hover:text-white"}`}>{t}</button>
@@ -83,9 +46,8 @@ export default function Sala() {
           </select>
         )}
         <button onClick={() => setChat((v) => !v)} className="rounded-lg bg-[#E0A526] px-3 py-1.5 text-sm font-semibold text-[#1D1631]">✦ Asistente</button>
-        <button onClick={salir} className="text-[12.5px] text-white/70 hover:text-white">Salir</button>
       </header>
-      <p className="px-5 pt-3 text-[11.5px] text-[#6B6480]">Datos internos del CRM (Super Excel Intendencias, base {datos?.version}). Las menciones 2027 y los titulares son especulación periodística sin verificar. No compartir fuera del equipo.</p>
+      <p className="px-5 pt-3 text-[11.5px] text-[#6B6480]">Prospectos y seguimiento del Super Excel Intendencias (base {datos?.version}). Las menciones 2027 y los titulares son especulación periodística sin verificar.</p>
       <main className="p-5">
         {vista === "prospectos" && (
           <Tabla filas={prospectos} cols={["Municipio", "Nombre", "Espacio / fuerza", "Rol", "Prioridad", "Por qué está", "Estado contacto", "Próximo paso", "Fecha próximo paso", "Notas"]} />
